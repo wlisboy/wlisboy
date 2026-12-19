@@ -122,8 +122,8 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 }
 .btn:hover:not(:disabled) { background: var(--surface-2); color: var(--ink); }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
-.btn-primary, .btn-dark { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 600; }
-.btn-primary:hover:not(:disabled), .btn-dark:hover:not(:disabled) { background: var(--ink); opacity: .88; }
+.btn-primary, .btn-dark { background: #1d1f20; border-color: #1d1f20; color: #ffffff; font-weight: 600; }
+.btn-primary:hover:not(:disabled), .btn-dark:hover:not(:disabled) { background: #1d1f20; color: #ffffff; opacity: .88; }
 html[data-theme="dark"] .btn-primary, html[data-theme="dark"] .btn-dark { background: #f0f0f0; border-color: #f0f0f0; color: #111; }
 .btn-danger { color: var(--danger); border-color: var(--line-strong); background: var(--surface); }
 .btn-danger:hover:not(:disabled) { background: var(--danger-soft); }

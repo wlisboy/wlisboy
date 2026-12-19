@@ -1296,7 +1296,7 @@
                     { text: "已导入的客户端需要重新拉取订阅", icon: "i-refresh", tone: "is-accent" },
                     { text: "流程约需 10–40 秒，取决于注册服务响应速度", icon: "i-clock", tone: "" }
                 ],
-                confirmText: "开始重新初始化",
+                confirmText: "开始",
                 confirmClass: "btn-primary",
                 cancelText: "取消"
             });
@@ -1310,7 +1310,7 @@
                 kicker: "初始化",
                 icon: "i-zap",
                 iconClass: "is-accent",
-                title: "开始初始化？",
+                title: "开始？",
                 desc: "将依次注册 WireGuard 与 MASQUE 凭证，注册请求会自动选择可用的注册服务",
                 impactTitle: "流程说明",
                 impact: [
@@ -1318,7 +1318,7 @@
                     { text: "注册 " + stages.length + " 个凭证，完成后生成订阅链接", icon: "i-shield", tone: "is-accent" },
                     { text: "通常需要 10–40 秒，页面会分步显示进度", icon: "i-clock", tone: "" }
                 ],
-                confirmText: "开始初始化",
+                confirmText: "开始",
                 confirmClass: "btn-primary",
                 cancelText: "取消"
             });
@@ -1386,7 +1386,7 @@
                 { text: "已导入的客户端需要重新添加新链接", icon: "i-refresh", tone: "is-danger" },
                 { text: "新链接会立即生成，可重新复制或扫码", icon: "i-check-circle", tone: "is-accent" }
             ],
-            confirmText: "确认重置",
+            confirmText: "重置",
             confirmClass: "btn-danger-solid",
             cancelText: "取消"
         });
@@ -1416,7 +1416,7 @@
             log("重置订阅链接失败：" + (e && e.message ? e.message : e), "err");
             toast("重置订阅链接失败，请稍后重试", "err");
         } finally {
-            if (span) span.textContent = "重置链接";
+            if (span) span.textContent = "重置";
             el.btnResetSub.disabled = state.running || !state.subUrl;
         }
     }
@@ -1682,7 +1682,7 @@
             } else if (body && (body.wg || body.masque)) {
                 log("凭证不完整，点击「初始化」补齐缺失阶段", "info");
             } else if (body) {
-                log("凭证尚未注册，点击「初始化」开始初始化", "info");
+                log("凭证尚未注册，点击「初始化」开始", "info");
             }
             await loadSubToken();
             renderQr(true);
