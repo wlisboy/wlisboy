@@ -274,6 +274,34 @@
                 </div>
             </section>
 
+            <section class="panel" id="panel-custom-wg" aria-label="自定义 WireGuard 端点">
+                <div class="panel-head">
+                    <div class="panel-title">
+                        <div>
+                            <h2>自定义 WireGuard 端点</h2>
+                            <p id="custom-wg-summary">正在读取…</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="custom-body">
+                    <div class="ta-wrap">
+                        <textarea id="custom-wg-text" spellcheck="false" aria-label="自定义 WireGuard 端点" placeholder="每行一个地址与端口
+1.0.0.1:2408
+[2606:4700::]:2408
+cf.090227.xyz:2408"></textarea>
+                        <button class="ta-clear" id="btn-custom-wg-clear" type="button" title="清空输入框">清空</button>
+                    </div>
+                    <div class="custom-actions">
+                        <button class="btn btn-primary" id="btn-custom-wg-save" type="button">保存</button>
+                        <input id="custom-wg-file" type="file" accept=".txt,text/plain" hidden>
+                        <button class="btn" id="btn-custom-wg-upload" type="button">自定义上传</button>
+                        <span class="custom-file-name" id="custom-wg-file-name"></span>
+                    </div>
+                    <p class="custom-empty" id="custom-wg-empty">尚未保存，每个端点生成一个 AmneziaWG 节点，仅进入 mihomo 订阅</p>
+                    <ul class="custom-list" id="custom-wg-list" hidden></ul>
+                </div>
+            </section>
+
             <section class="panel" id="panel-custom" aria-label="自定义 MASQUE 端点">
                 <div class="panel-head">
                     <div class="panel-title">
@@ -286,11 +314,10 @@
                 <div class="custom-body">
                     <div class="ta-wrap">
                         <textarea id="custom-text" spellcheck="false" aria-label="自定义 MASQUE 端点" placeholder="每行一个地址与端口
-# type:masque
 1.0.0.1:443
 [2606:4700::]:443
 cf.090227.xyz:443"></textarea>
-                        <button class="ta-clear" id="btn-custom-clear" type="button" title="清空输入框">清除</button>
+                        <button class="ta-clear" id="btn-custom-clear" type="button" title="清空输入框">清空</button>
                     </div>
                     <div class="custom-actions">
                         <button class="btn btn-primary" id="btn-custom-save" type="button">保存</button>
@@ -298,7 +325,7 @@ cf.090227.xyz:443"></textarea>
                         <button class="btn" id="btn-custom-upload" type="button">自定义上传</button>
                         <span class="custom-file-name" id="custom-file-name"></span>
                     </div>
-                    <p class="custom-empty" id="custom-empty">尚未保存。每个端点生成 MASQUE_H2 与 MASQUE_H3 两个节点，仅进入 mihomo 订阅。</p>
+                    <p class="custom-empty" id="custom-empty">尚未保存，每个端点生成 MASQUE_H2 与 MASQUE_H3 两个节点，仅进入 mihomo 订阅</p>
                     <ul class="custom-list" id="custom-list" hidden></ul>
                 </div>
             </section>
@@ -307,25 +334,18 @@ cf.090227.xyz:443"></textarea>
                 <div class="panel-head">
                     <div class="panel-title">
                         <div>
-                            <h2>运行日志</h2>
-                            <p>最近 300 条</p>
+                            <h2>运行日志 <span class="log-head-meta">· 最近 300 条 · <span id="log-count">0 条</span></span></h2>
                         </div>
                     </div>
                     <div class="log-actions">
-                        <button class="btn" id="btn-copy-logs" type="button" aria-label="复制日志">
+                        <button class="tbtn" id="btn-copy-logs" type="button" aria-label="复制日志">
                             复制
-                        </button>
-                        <button class="btn" id="btn-clear-logs" type="button" aria-label="清空日志">
-                            清空
                         </button>
                     </div>
                 </div>
 
                 <div class="log-terminal">
-                    <div class="log-terminal-bar">
-                        <span class="live-dot" aria-hidden="true"></span>
-                        <span class="log-count" id="log-count">0 条</span>
-                    </div>
+                    <button class="log-clear" id="btn-clear-logs" type="button" aria-label="清空日志">清空</button>
                     <div class="log-list" id="log-list" role="log" aria-live="polite" aria-label="运行日志" tabindex="0"></div>
                 </div>
             </section>
@@ -380,7 +400,7 @@ cf.090227.xyz:443"></textarea>
         </div>
 
         <div class="wf-modal-body">
-            <p class="wf-modal-desc" id="wf-desc">依次注册 WireGuard 与 MASQUE 凭证，执行期间请保持页面打开。</p>
+            <p class="wf-modal-desc" id="wf-desc">依次注册 WireGuard 与 MASQUE 凭证，执行期间请保持页面打开</p>
 
             <div class="wf-summary" id="wf-summary">
                 <div class="wf-summary-top">
@@ -415,7 +435,7 @@ cf.090227.xyz:443"></textarea>
                             <h3 class="wf-title">注册 WireGuard 凭证</h3>
                             <span class="wf-state">待执行</span>
                         </div>
-                        <p class="wf-desc">注册 AmneziaWG 设备凭证并写入存储。</p>
+                        <p class="wf-desc">注册 AmneziaWG 设备凭证并写入存储</p>
                         <div class="wf-metric">等待开始</div>
                     </div>
                 </li>
@@ -435,7 +455,7 @@ cf.090227.xyz:443"></textarea>
                             <h3 class="wf-title">注册 MASQUE 凭证</h3>
                             <span class="wf-state">待执行</span>
                         </div>
-                        <p class="wf-desc">注册 MASQUE 设备凭证并写入存储。</p>
+                        <p class="wf-desc">注册 MASQUE 设备凭证并写入存储</p>
                         <div class="wf-metric">等待前一步完成</div>
                     </div>
                 </li>
@@ -445,7 +465,7 @@ cf.090227.xyz:443"></textarea>
         <div class="wf-modal-foot">
             <p class="wf-note">
                 <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
-                <span id="wf-foot-note">约需 10–40 秒，完成后保留结果供确认。</span>
+                <span id="wf-foot-note">约需 10–40 秒，完成后保留结果供确认</span>
             </p>
             <button class="btn btn-primary" id="wf-done" type="button" disabled>
                 <svg class="icon" id="wf-done-icon" aria-hidden="true" hidden><use href="#i-check"></use></svg>

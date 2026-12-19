@@ -109,6 +109,15 @@
         customList: $("custom-list"),
         btnCustomUpload: $("btn-custom-upload"),
         btnCustomClear: $("btn-custom-clear"),
+        customWgSummary: $("custom-wg-summary"),
+        customWgText: $("custom-wg-text"),
+        btnCustomWgSave: $("btn-custom-wg-save"),
+        customWgFile: $("custom-wg-file"),
+        customWgFileName: $("custom-wg-file-name"),
+        customWgEmpty: $("custom-wg-empty"),
+        customWgList: $("custom-wg-list"),
+        btnCustomWgUpload: $("btn-custom-wg-upload"),
+        btnCustomWgClear: $("btn-custom-wg-clear"),
 
         toastRegion: $("toast-region")
     };
@@ -255,7 +264,8 @@
 
         var tag = document.createElement("span");
         tag.className = "log-tag is-" + item.level;
-        tag.textContent = logTag(item.level);
+        tag.textContent = "●";
+        tag.title = logTag(item.level);
 
         var msg = document.createElement("span");
         msg.className = "log-msg";
@@ -558,7 +568,7 @@
         await loadStatus(quiet);
         await loadSubToken();
         await loadStats();
-        await loadCustomMasque();
+        await loadCustomEndpoints();
         renderData();
     }
 
@@ -704,13 +714,13 @@
         el.btnResetSub.disabled = state.running || !subReady;
 
         if (state.running) {
-            el.credActionNote.textContent = "初始化流程运行中，请在弹出的窗口中查看进度。";
+            el.credActionNote.textContent = "初始化流程运行中，请在弹出的窗口中查看进度";
         } else if (!loaded) {
             el.credActionNote.textContent = "正在读取实例状态…";
         } else if (ready) {
-            el.credActionNote.textContent = "需要刷新凭证时再执行初始化，流程会重新注册并覆盖当前凭证。";
+            el.credActionNote.textContent = "需要刷新凭证时再执行初始化，流程会重新注册并覆盖当前凭证";
         } else {
-            el.credActionNote.textContent = "尚未初始化：完成流程后会生成两类凭证与订阅链接。";
+            el.credActionNote.textContent = "尚未初始化：完成流程后会生成两类凭证与订阅链接";
         }
 
         el.btnInit.disabled = state.running || !loaded;
@@ -957,8 +967,8 @@
         wfModalState.done = false;
 
         el.wfTitle.textContent = "正在初始化";
-        el.wfDesc.textContent = "依次注册 WireGuard 与 MASQUE 凭证。执行期间请保持页面打开。";
-        el.wfFootNote.textContent = "流程约需 10–40 秒，请保持页面打开；完成后窗口会保留结果供你确认。";
+        el.wfDesc.textContent = "依次注册 WireGuard 与 MASQUE 凭证，执行期间请保持页面打开";
+        el.wfFootNote.textContent = "流程约需 10–40 秒，请保持页面打开；完成后窗口会保留结果供你确认";
         setWfRunningChrome();
 
         el.wfBackdrop.hidden = false;
@@ -986,8 +996,8 @@
             if (doneUse) doneUse.setAttribute("href", "#i-check");
             el.wfDoneText.textContent = "完成";
             el.wfTitle.textContent = "初始化完成";
-            el.wfDesc.textContent = "两类凭证与订阅链接均已就绪，可以关闭窗口继续使用。";
-            el.wfFootNote.textContent = "流程已完成；关闭窗口后即可复制或扫码导入订阅。";
+            el.wfDesc.textContent = "两类凭证与订阅链接均已就绪，可以关闭窗口继续使用";
+            el.wfFootNote.textContent = "流程已完成；关闭窗口后即可复制或扫码导入订阅";
             paintWfBadge("ok", "已完成", false);
             paintProgress(100, "全部步骤已完成", "2 / 2 步", "耗时 " + (ms / 1000).toFixed(1) + " 秒");
         } else {
@@ -1008,13 +1018,13 @@
 
             if (detail.partial) {
                 // 部分阶段成功：如实说明本次已写入几个阶段，不把成功的结果说成没发生
-                el.wfDesc.textContent = "部分阶段未完成：" + message + "。本次已成功写入 "
-                    + detail.okCount + " / " + detail.total + " 个阶段；请关闭窗口查看运行日志后重试补齐。";
-                el.wfFootNote.textContent = "可以关闭窗口，在运行日志中查看失败原因后重试补齐缺失阶段。";
+                el.wfDesc.textContent = "部分阶段未完成：" + message + "，本次已成功写入 "
+                    + detail.okCount + " / " + detail.total + " 个阶段；请关闭窗口查看运行日志后重试补齐";
+                el.wfFootNote.textContent = "可以关闭窗口，在运行日志中查看失败原因后重试补齐缺失阶段";
                 paintWfBadge("warn", "部分完成", false);
             } else {
-                el.wfDesc.textContent = "流程中断：" + message + "。请关闭窗口查看运行日志后重试。";
-                el.wfFootNote.textContent = "可以关闭窗口，在运行日志中查看失败原因后重试。";
+                el.wfDesc.textContent = "流程中断：" + message + "，请关闭窗口查看运行日志后重试";
+                el.wfFootNote.textContent = "可以关闭窗口，在运行日志中查看失败原因后重试";
                 paintWfBadge("danger", detail.allFailed ? "未完成" : "已中断", false);
             }
         }
@@ -1279,7 +1289,7 @@
                 icon: "i-refresh",
                 iconClass: "is-accent",
                 title: "重新初始化全部凭证？",
-                desc: "覆盖当前的 WireGuard 与 MASQUE 凭证。",
+                desc: "覆盖当前的 WireGuard 与 MASQUE 凭证",
                 impactTitle: "影响范围",
                 impact: [
                     { text: "WireGuard 与 MASQUE 凭证将被覆盖", icon: "i-key", tone: "is-danger" },
@@ -1301,7 +1311,7 @@
                 icon: "i-zap",
                 iconClass: "is-accent",
                 title: "开始初始化？",
-                desc: "将依次注册 WireGuard 与 MASQUE 凭证，注册请求会自动选择可用的注册服务。",
+                desc: "将依次注册 WireGuard 与 MASQUE 凭证，注册请求会自动选择可用的注册服务",
                 impactTitle: "流程说明",
                 impact: [
                     { text: "注册请求会自动切换可用通道，失败时自动重试", icon: "i-nodes", tone: "is-accent" },
@@ -1369,7 +1379,7 @@
             icon: "i-alert-triangle",
             iconClass: "is-danger",
             title: "重置订阅链接？",
-            desc: "当前订阅链接会立即失效，已导入的客户端将无法继续拉取配置。",
+            desc: "当前订阅链接会立即失效，已导入的客户端将无法继续拉取配置",
             impactTitle: "影响范围",
             impact: [
                 { text: "旧链接立即失效，无法再拉取配置", icon: "i-alert-triangle", tone: "is-danger" },
@@ -1422,7 +1432,7 @@
             icon: "i-logout",
             iconClass: "is-neutral",
             title: "退出当前登录？",
-            desc: "退出后需要重新输入管理员密码才能进入控制台。",
+            desc: "退出后需要重新输入管理员密码才能进入控制台",
             impact: [],
             confirmText: "退出登录",
             confirmClass: "btn-dark",
@@ -1440,7 +1450,7 @@
     }
 
 
-    // 复制某段凭证的公钥或私钥。密钥值只进剪贴板，日志只记动作与结果
+    // 复制某段凭证的公钥或私钥，密钥值只进剪贴板，日志只记动作与结果
     async function copyKey(stage, which, btn) {
         var item = state.keys ? state.keys[stage] : null;
         var label = (stage === "wg" ? "WireGuard" : "MASQUE") + (which === "pub" ? " 公钥" : " 私钥");
@@ -1473,100 +1483,116 @@
 
 
     // 自定义端点只进 mihomo 订阅，格式由服务端严格校验
-    var customSavedCount = 0;
+    var customKinds = [
+        {
+            type: "masque", label: "MASQUE", nodesPer: 2, savedCount: 0,
+            summary: el.customSummary, text: el.customText, save: el.btnCustomSave,
+            file: el.customFile, fileName: el.customFileName, empty: el.customEmpty,
+            list: el.customList, upload: el.btnCustomUpload, clear: el.btnCustomClear,
+            nodeNames: function (i) { return "MASQUE_H2-C" + (i + 1) + " · MASQUE_H3-C" + (i + 1); }
+        },
+        {
+            type: "wireguard", label: "WireGuard", nodesPer: 1, savedCount: 0,
+            summary: el.customWgSummary, text: el.customWgText, save: el.btnCustomWgSave,
+            file: el.customWgFile, fileName: el.customWgFileName, empty: el.customWgEmpty,
+            list: el.customWgList, upload: el.btnCustomWgUpload, clear: el.btnCustomWgClear,
+            nodeNames: function (i) { return "AmneziaWG-C" + (i + 1); }
+        }
+    ];
 
-    function renderCustomMasque(body) {
+    function renderCustom(kind, body) {
         var endpoints = body && Array.isArray(body.endpoints) ? body.endpoints : [];
         var count = body && typeof body.count === "number" ? body.count : endpoints.length;
-        customSavedCount = count;
-        if (el.customSummary) {
-            el.customSummary.textContent = count
-                ? "已保存 " + count + " 个端点，生成 " + count * 2 + " 个节点"
+        kind.savedCount = count;
+        if (kind.summary) {
+            kind.summary.textContent = count
+                ? "已保存 " + count + " 个端点，生成 " + count * kind.nodesPer + " 个节点"
                 : "尚未保存端点";
         }
-        if (el.customText) {
-            el.customText.value = endpoints.length
-                ? "# type:masque\n" + endpoints.join("\n")
-                : "";
-        }
-        if (el.customEmpty) el.customEmpty.hidden = !!count;
-        if (el.customList) {
-            el.customList.textContent = "";
-            el.customList.hidden = !endpoints.length;
+        if (kind.text) kind.text.value = endpoints.length ? endpoints.join("\n") : "";
+        if (kind.empty) kind.empty.hidden = !!count;
+        if (kind.list) {
+            kind.list.textContent = "";
+            kind.list.hidden = !endpoints.length;
             endpoints.forEach(function (endpoint, index) {
                 var li = document.createElement("li");
                 var left = document.createElement("span");
                 left.textContent = endpoint;
                 var right = document.createElement("span");
                 right.className = "custom-node-names";
-                right.textContent = "MASQUE_H2-C" + (index + 1) + " · MASQUE_H3-C" + (index + 1);
+                right.textContent = kind.nodeNames(index);
                 li.appendChild(left);
                 li.appendChild(right);
-                el.customList.appendChild(li);
+                kind.list.appendChild(li);
             });
         }
     }
 
-    async function loadCustomMasque() {
+    async function loadCustomKind(kind) {
         try {
-            var r = await api("/api/custom/masque");
+            var r = await api("/api/custom/" + kind.type);
             if (!r.ok) throw new Error(errOf(r));
-            renderCustomMasque(r.body || {});
+            renderCustom(kind, r.body || {});
             return true;
         } catch (e) {
-            if (el.customSummary) el.customSummary.textContent = "读取失败：" + (e && e.message ? e.message : e);
-            log("读取自定义端点失败：" + (e && e.message ? e.message : e), "err");
+            if (kind.summary) kind.summary.textContent = "读取失败：" + (e && e.message ? e.message : e);
+            log("读取自定义 " + kind.label + " 端点失败：" + (e && e.message ? e.message : e), "err");
             return false;
         }
     }
 
+    async function loadCustomEndpoints() {
+        var results = await Promise.all(customKinds.map(loadCustomKind));
+        return results.every(Boolean);
+    }
+
     // 文件只读入输入框，确认后经保存提交，避免传错文件直接覆盖
-    async function uploadCustomMasque(file) {
+    async function uploadCustom(kind, file) {
         if (!file) return;
-        if (el.customFileName) el.customFileName.textContent = file.name;
-        if (el.customText) el.customText.value = await file.text();
+        if (kind.fileName) kind.fileName.textContent = file.name;
+        if (kind.text) kind.text.value = await file.text();
         toast("已读入 " + file.name + "，确认后点保存", "info");
     }
 
-    async function saveCustomMasque() {
-        var textValue = el.customText ? el.customText.value : "";
+    async function saveCustom(kind) {
+        var textValue = kind.text ? kind.text.value : "";
         if (!textValue.trim()) {
-            if (customSavedCount) return clearCustomMasque();
+            if (kind.savedCount) return clearCustom(kind);
             toast("尚未填写端点", "info");
             return;
         }
-        var r = await api("/api/custom/masque", { method: "POST", rawBody: textValue });
+        var r = await api("/api/custom/" + kind.type, { method: "POST", rawBody: textValue });
         if (!r.ok) {
             toast("保存失败：" + errOf(r), "err");
-            log("自定义端点保存失败：" + errOf(r), "err");
+            log("自定义 " + kind.label + " 端点保存失败：" + errOf(r), "err");
             return;
         }
-        if (el.customFileName) el.customFileName.textContent = "";
-        toast("已保存 " + ((r.body && r.body.count) || 0) + " 个 MASQUE 端点", "ok");
-        log("自定义 MASQUE 端点已更新：" + ((r.body && r.body.count) || 0) + " 个", "ok");
-        await loadCustomMasque();
+        if (kind.fileName) kind.fileName.textContent = "";
+        toast("已保存 " + ((r.body && r.body.count) || 0) + " 个 " + kind.label + " 端点", "ok");
+        log("自定义 " + kind.label + " 端点已更新：" + ((r.body && r.body.count) || 0) + " 个", "ok");
+        await loadCustomKind(kind);
     }
 
-    async function clearCustomMasque() {
+    async function clearCustom(kind) {
         var ok = await openConfirm({
             kicker: "高风险操作",
             icon: "i-trash",
             iconClass: "is-danger",
-            title: "清除自定义 MASQUE 端点？",
-            desc: "清除后订阅不再包含自定义节点，已导入客户端的节点将在下次更新订阅时消失。",
+            title: "清除自定义 " + kind.label + " 端点？",
+            desc: "清除后订阅不再包含自定义节点，已导入客户端的节点将在下次更新订阅时消失",
             confirmText: "清除",
             confirmClass: "btn-danger-solid"
         });
         if (!ok) return;
-        var r = await api("/api/custom/masque", { method: "DELETE" });
+        var r = await api("/api/custom/" + kind.type, { method: "DELETE" });
         if (!r.ok) {
             toast("清除失败：" + errOf(r), "err");
             return;
         }
-        if (el.customFileName) el.customFileName.textContent = "";
+        if (kind.fileName) kind.fileName.textContent = "";
         toast("自定义端点已清除", "ok");
-        log("自定义 MASQUE 端点已清除", "info");
-        await loadCustomMasque();
+        log("自定义 " + kind.label + " 端点已清除", "info");
+        await loadCustomKind(kind);
     }
 
 
@@ -1630,17 +1656,19 @@
         el.btnImportShadowrocket.addEventListener("click", runSafely(importShadowrocket));
         el.btnCopyLogs.addEventListener("click", runSafely(copyLogs));
         el.btnClearLogs.addEventListener("click", runSafely(clearLogs));
-        if (el.btnCustomUpload && el.customFile) {
-            el.btnCustomUpload.addEventListener("click", function () { el.customFile.click(); });
-            el.customFile.addEventListener("change", function () {
-                var file = el.customFile.files && el.customFile.files[0];
-                el.customFile.value = "";
-                runSafely(function () { return uploadCustomMasque(file); })();
+        customKinds.forEach(function (kind) {
+            if (kind.upload && kind.file) {
+                kind.upload.addEventListener("click", function () { kind.file.click(); });
+                kind.file.addEventListener("change", function () {
+                    var file = kind.file.files && kind.file.files[0];
+                    kind.file.value = "";
+                    runSafely(function () { return uploadCustom(kind, file); })();
+                });
+            }
+            if (kind.save) kind.save.addEventListener("click", runSafely(function () { return saveCustom(kind); }));
+            if (kind.clear) kind.clear.addEventListener("click", function () {
+                if (kind.text) { kind.text.value = ""; kind.text.focus(); }
             });
-        }
-        if (el.btnCustomSave) el.btnCustomSave.addEventListener("click", runSafely(saveCustomMasque));
-        if (el.btnCustomClear) el.btnCustomClear.addEventListener("click", function () {
-            if (el.customText) { el.customText.value = ""; el.customText.focus(); }
         });
 
         var actions = document.querySelectorAll("[data-action]");
@@ -1660,7 +1688,7 @@
 
     async function loadInitial() {
         try {
-            var loaded = await Promise.all([loadStatus(false), loadStats(), loadCustomMasque()]);
+            var loaded = await Promise.all([loadStatus(false), loadStats(), loadCustomEndpoints()]);
             var body = loaded[0];
             if (body && body.wg && body.masque) {
                 log("已检测到完整凭证，可直接拉取订阅", "ok");

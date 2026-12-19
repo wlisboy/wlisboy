@@ -94,7 +94,7 @@ button { font: inherit; }
 /* 顶栏 */
 .topbar { border-bottom: 1px solid var(--line); background: var(--surface); }
 .topbar-inner {
-    padding: 0 24px; height: 56px;
+    max-width: 960px; margin: 0 auto; padding: 0 24px; height: 56px;
     display: flex; align-items: center; gap: 10px;
 }
 .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: 15px; font-weight: 650; }
@@ -171,7 +171,7 @@ main { display: grid; gap: 16px; }
 .panel-title p { margin: 4px 0 0; color: var(--faint); font-size: 13px; }
 
 /* 订阅 */
-.sub-layout { display: flex; gap: 24px; padding: 16px 24px 24px; align-items: flex-start; }
+.sub-layout { display: flex; flex-direction: column; gap: 16px; padding: 16px 24px 24px; }
 .sub-main { flex: 1; min-width: 0; }
 .url-box { display: flex; gap: 8px; }
 .url-box input {
@@ -277,22 +277,31 @@ main { display: grid; gap: 16px; }
 .custom-empty { margin: 14px 0 0; color: var(--muted); font-size: 12.5px; }
 
 /* 日志 */
-.log-actions { display: flex; gap: 8px; }
-.log-terminal { margin: 16px 24px 24px; border-radius: 12px; overflow: hidden; }
-.log-terminal-bar {
-    display: flex; align-items: center; gap: 8px; padding: 8px 12px;
-    background: var(--terminal-bg); color: var(--terminal-muted);
-    font-size: 12.5px; font-weight: 600;
+.panel--logs { background: none; border: 0; box-shadow: none; }
+.panel--logs .panel-head { padding: 8px 0 12px; }
+.log-actions { display: flex; gap: 4px; }
+.tbtn {
+    border: 0; background: none; height: 36px; padding: 0 10px;
+    font-size: 14px; color: var(--muted); cursor: pointer; border-radius: 6px;
 }
-.log-count { margin-left: auto; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.tbtn:hover { background: var(--surface-2); color: var(--ink); }
+.log-head-meta { color: var(--faint); font-size: 13px; font-weight: 500; }
+.log-terminal { position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 32px -16px rgba(16, 24, 40, .25); }
+html[data-theme="dark"] .log-terminal { border: 1px solid var(--line); }
+.log-clear {
+    position: absolute; right: 10px; bottom: 10px; z-index: 1;
+    border: 0; background: none; color: #f28b82; height: 28px; padding: 0 8px;
+    font-size: 12.5px; font-weight: 500; cursor: pointer; border-radius: 5px;
+}
+.log-clear:hover { background: rgba(242, 139, 130, .14); }
 .log-list {
-    height: 260px; overflow: auto; padding: 10px 12px;
+    height: 260px; overflow: auto; padding: 18px 20px;
     background: var(--terminal-bg); color: var(--terminal-ink);
-    font-family: var(--font-mono); font-size: 12px; line-height: 1.8;
+    font-family: var(--font-mono); font-size: 12.5px; line-height: 2;
 }
 .log-row { display: flex; gap: 10px; align-items: baseline; }
-.log-time { color: var(--terminal-muted); flex: none; }
-.log-tag { flex: none; font-weight: 700; text-transform: uppercase; font-size: 10.5px; letter-spacing: .05em; }
+.log-time { color: var(--terminal-muted); flex: none; margin-right: 4px; }
+.log-tag { flex: none; font-size: 9px; }
 .log-tag.is-ok { color: #81c995; }
 .log-tag.is-err { color: #f28b82; }
 .log-tag.is-warn { color: #fdd663; }
