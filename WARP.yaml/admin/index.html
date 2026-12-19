@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>订阅控制台 · WARP.yaml</title>
+<script>
+/* 主题须在样式解析前确定，避免首屏闪烁 */
+(function () {
+    var KEY = "warp.theme";
+    var theme = null;
+    try { theme = window.localStorage.getItem(KEY); } catch (e) {}
+    if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        try { window.localStorage.setItem(KEY, theme); } catch (e) {}
+    }
+    document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="/admin/app.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13.2A8.6 8.6 0 1 1 10.8 3.5a7 7 0 0 0 9.7 9.7z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-14.6 5.9L3 15.5"/><path d="M3.5 12a8.5 8.5 0 0 1 14.6-5.9L21 8.5"/><path d="M3 20.5v-5h5"/><path d="M21 3.5v5h-5"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h8l-1 8 11-13h-8l0-7z"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="3.8"/><path d="m10.3 12.7 9.2-9.2"/><path d="m16.5 6.5 2.6 2.6"/><path d="m13.8 9.2 2.2 2.2"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13.5a4.5 4.5 0 0 0 6.7.4l2.6-2.6a4.5 4.5 0 0 0-6.4-6.4l-1.5 1.5"/><path d="M14 10.5a4.5 4.5 0 0 0-6.7-.4l-2.6 2.6a4.5 4.5 0 0 0 6.4 6.4l1.5-1.5"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-5-6-5"/><path d="M12 19h8"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 21.5s7.8-3.6 7.8-9.8V5.2L12 2.2 4.2 5.2v6.5c0 6.2 7.8 9.8 7.8 9.8z"/><path d="m8.7 11.9 2.3 2.3 4.4-4.6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.2V12l3.2 1.9"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .8C5.7.8.6 5.9.6 12.2c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.7 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.5-.3-5.2-1.3-5.2-5.6 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.7 5.3-5.2 5.6.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6a11.4 11.4 0 0 0 7.8-10.8C23.4 5.9 18.3.8 12 .8z"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.3 2.5 2.5 5.1-5.4"/></symbol>
+    <symbol id="i-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.2"/><path d="M12 16.3h.01"/></symbol>
+    <symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="M10.3 4 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0z"/><path d="M12 9v4.2"/><path d="M12 16.8h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.8h.01"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m3.5 3.5 17 17"/><path d="M10.6 5.7A10.9 10.9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17.3 17.3 0 0 1-3.2 4.1"/><path d="M6.7 6.8C4 8.8 2.5 12 2.5 12s3.5 6.5 9.5 6.5c1.8 0 3.4-.5 4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10.5" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.8v2.4"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3z"/><path d="M20 14h1v1"/><path d="M14 20h1"/><path d="M18.5 18.5h2.5v2.5h-2.5z"/></symbol>
+    <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="m8 10 4 4 4-4"/><path d="M4 19.5h16"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6.5 7 7.4 19a2 2 0 0 0 2 1.8h5.2a2 2 0 0 0 2-1.8L17.5 7"/><path d="M9 7V4.5h6V7"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2L3 8.5"/><path d="M3 3.5v5h5"/></symbol>
+</svg>
+
+<div class="app-frame">
+
+    
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="#main-content" aria-label="回到页首">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M4.5 8.5 8 16l4-7 4 7 3.5-7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="brand-word">WARP<em>.yaml</em></span>
+            </a>
+
+            <div class="topbar-actions">
+                <a class="topbar-link" href="https://github.com/CMToolbox/Warp.yaml" target="_blank" rel="noopener noreferrer" aria-label="项目源码（GitHub，新窗口打开）" title="项目源码（GitHub）">
+                    <svg class="icon icon-fill" aria-hidden="true"><use href="#i-github"></use></svg>
+                    <span>项目源码</span>
+                    <svg class="icon icon-external" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+                </a>
+                <span class="topbar-sep" aria-hidden="true"></span>
+                <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到夜间模式" title="切换到夜间模式">
+                    <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+                    <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+                    <span class="theme-label" data-theme-label>夜间模式</span>
+                </button>
+                <button class="btn topbar-btn" id="btn-refresh" type="button" aria-label="刷新状态" title="刷新状态">
+                    <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                    <span class="btn-label">刷新状态</span>
+                </button>
+                <button class="btn topbar-btn" id="btn-logout" type="button" aria-label="退出登录" title="退出登录">
+                    <svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg>
+                    <span class="btn-label">退出</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="frame-content">
+        <main id="main-content">
+
+            <header class="page-head">
+                <p class="breadcrumb">账户<span>/</span>WARP 订阅</p>
+                <div class="title-row">
+                    <h1>订阅控制台</h1>
+                    <span class="status-pill" id="global-status" role="status">
+                        <span class="live-dot" aria-hidden="true"></span>
+                        <span id="global-status-text">正在读取状态…</span>
+                    </span>
+                </div>
+                <nav class="tabs" aria-label="控制台分区">
+                    <a href="#panel-sub" class="is-active">订阅</a>
+                    <a href="#panel-cred">凭证</a>
+                    <a href="#panel-custom">自定义节点</a>
+                    <a href="#panel-logs">日志</a>
+                </nav>
+            </header>
+
+            
+            <section class="panel" id="panel-sub" aria-label="订阅">
+                <div class="panel-head">
+                    <div class="panel-title">
+                        <span class="panel-icon" aria-hidden="true"><svg class="icon"><use href="#i-link"></use></svg></span>
+                        <div>
+                            <h2>订阅链接</h2>
+                            <p id="sub-nodes">98 个节点 · AWG 42 · H2 28 · H3 28</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sub-layout">
+                    <div class="sub-main">
+                        <div class="url-box">
+                            <input id="sub-url" type="text" readonly spellcheck="false" placeholder="正在读取订阅链接…" aria-label="订阅地址">
+                            <button class="btn btn-dark" id="btn-copy-sub" type="button" disabled>
+                                <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>复制链接</span>
+                            </button>
+                        </div>
+
+                        <div class="sub-toolbar">
+                            <div class="sub-actions">
+                                <button class="btn" id="btn-import-clash" type="button" disabled>
+                                    <svg class="icon" aria-hidden="true"><use href="#i-import"></use></svg><span>导入 Clash</span>
+                                </button>
+                                <button class="btn" id="btn-import-shadowrocket" type="button" disabled>
+                                    <svg class="icon" aria-hidden="true"><use href="#i-import"></use></svg><span>导入小火箭</span>
+                                </button>
+                            </div>
+                            <p class="sub-hint">
+                                <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+                                <span>链接包含访问凭据，请勿公开分享</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="qr-col">
+                        <div class="qr-frame sub-qr is-empty" id="qr-frame">
+                            <div class="qr-placeholder">
+                                <svg class="icon" aria-hidden="true"><use href="#i-qr"></use></svg>
+                            </div>
+                            <div class="sub-qr-box" id="sub-qr-box"></div>
+                        </div>
+                        <div class="qr-caption">
+                            <svg class="icon" aria-hidden="true"><use href="#i-qr"></use></svg>
+                            <span id="qr-caption-text">初始化后生成</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="danger-zone">
+                    <div class="danger-copy">
+                        <strong>重置订阅链接</strong>
+                        <span>旧链接立即失效，已导入的客户端需重新添加</span>
+                    </div>
+                    <button class="btn btn-danger" id="btn-reset-sub" type="button" disabled>
+                        <svg class="icon" aria-hidden="true"><use href="#i-rotate"></use></svg><span>重置链接</span>
+                    </button>
+                </div>
+            </section>
+
+            
+            <section class="panel" id="panel-cred" aria-label="WARP 凭证">
+                <div class="panel-head">
+                    <div class="panel-title">
+                        <span class="panel-icon" aria-hidden="true"><svg class="icon"><use href="#i-key"></use></svg></span>
+                        <div>
+                            <h2>WARP 凭证</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cred-list">
+                    <article class="cred is-empty" data-cred="wg" aria-label="WireGuard 凭证">
+                        <div class="cred-head">
+                            <div class="cred-name-wrap">
+                                <h3 class="cred-name">WireGuard</h3>
+                                <p class="cred-sub" id="cred-wg-nodes">AmneziaWG · 42 个节点</p>
+                            </div>
+                            <span class="chip is-warn" data-cred-state><span class="chip-dot"></span><span data-cred-state-text>未注册</span></span>
+                        </div>
+                        
+                        <div class="cred-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">设备 ID</span>
+                                <span class="meta-value" data-field="device">未注册</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">注册时间</span>
+                                <span class="meta-value" data-field="ts">—</span>
+                            </div>
+                        </div>
+                        <div class="key-group">
+                            <div class="key-label-row">
+                                <span class="key-label"><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg>公钥</span>
+                                <div class="key-actions">
+                                    <button class="mini-btn" type="button" data-action="copy-pub" data-cred="wg" aria-label="复制 WireGuard 公钥">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>复制</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <code class="key-value is-empty" data-field="pub">未注册</code>
+                        </div>
+                        <div class="key-group">
+                            <div class="key-label-row">
+                                <span class="key-label"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>私钥</span>
+                                <div class="key-actions">
+                                    <button class="mini-btn" type="button" data-action="toggle-priv" data-cred="wg" aria-pressed="false" aria-label="显示 WireGuard 私钥">
+                                        <svg class="icon" data-eye-icon aria-hidden="true"><use href="#i-eye"></use></svg><span data-toggle-text>显示</span>
+                                    </button>
+                                    <button class="mini-btn" type="button" data-action="copy-priv" data-cred="wg" aria-label="复制 WireGuard 私钥">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>复制</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <code class="key-value is-empty" data-field="priv">未注册</code>
+                        </div>
+                    </article>
+
+                    <article class="cred is-empty" data-cred="masque" aria-label="MASQUE 凭证">
+                        <div class="cred-head">
+                            <div class="cred-name-wrap">
+                                <h3 class="cred-name">MASQUE</h3>
+                                <p class="cred-sub" id="cred-masque-nodes">MASQUE H2 / H3 · 56 个节点</p>
+                            </div>
+                            <span class="chip is-warn" data-cred-state><span class="chip-dot"></span><span data-cred-state-text>未注册</span></span>
+                        </div>
+                        
+                        <div class="cred-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">设备 ID</span>
+                                <span class="meta-value" data-field="device">未注册</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">注册时间</span>
+                                <span class="meta-value" data-field="ts">—</span>
+                            </div>
+                        </div>
+                        <div class="key-group">
+                            <div class="key-label-row">
+                                <span class="key-label"><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg>公钥</span>
+                                <div class="key-actions">
+                                    <button class="mini-btn" type="button" data-action="copy-pub" data-cred="masque" aria-label="复制 MASQUE 公钥">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>复制</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <code class="key-value is-empty" data-field="pub">未注册</code>
+                        </div>
+                        <div class="key-group">
+                            <div class="key-label-row">
+                                <span class="key-label"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>私钥</span>
+                                <div class="key-actions">
+                                    <button class="mini-btn" type="button" data-action="toggle-priv" data-cred="masque" aria-pressed="false" aria-label="显示 MASQUE 私钥">
+                                        <svg class="icon" data-eye-icon aria-hidden="true"><use href="#i-eye"></use></svg><span data-toggle-text>显示</span>
+                                    </button>
+                                    <button class="mini-btn" type="button" data-action="copy-priv" data-cred="masque" aria-label="复制 MASQUE 私钥">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>复制</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <code class="key-value is-empty" data-field="priv">未注册</code>
+                        </div>
+                    </article>
+                </div>
+
+                <p class="cred-note">
+                    <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+                    <span>私钥默认掩码，复制前确认周围环境安全</span>
+                </p>
+
+                <div class="cred-actions">
+                    <p class="cred-action-note">
+                        <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+                        <span id="cred-action-note">正在读取实例状态…</span>
+                    </p>
+                    <button class="btn btn-primary" id="btn-init" type="button" disabled aria-busy="false">
+                        <svg class="icon" id="btn-init-icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                        <span class="spinner" id="btn-init-spinner" aria-hidden="true" hidden></span>
+                        <span id="btn-init-text">初始化注册</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="panel" id="panel-custom" aria-label="自定义 MASQUE 端点">
+                <div class="panel-head">
+                    <div class="panel-title">
+                        <div>
+                            <h2>自定义 MASQUE 端点</h2>
+                            <p id="custom-summary">正在读取…</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="custom-body">
+                    <pre class="custom-format"># type: masque
+162.159.198.1:443
+example.com:8443</pre>
+                    <div class="custom-actions">
+                        <input id="custom-file" type="file" accept=".txt,.yaml,.yml,text/plain" hidden>
+                        <button class="btn btn-primary" id="btn-custom-upload" type="button">
+                            <svg class="icon" aria-hidden="true"><use href="#i-import"></use></svg><span>上传文件</span>
+                        </button>
+                        <button class="btn btn-danger" id="btn-custom-clear" type="button" disabled>
+                            <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg><span>清除</span>
+                        </button>
+                        <span class="custom-file-name" id="custom-file-name"></span>
+                    </div>
+                    <p class="custom-empty" id="custom-empty">尚未上传。每个端点生成 MASQUE_H2 与 MASQUE_H3 两个节点，仅进入 mihomo 订阅。</p>
+                    <ul class="custom-list" id="custom-list" hidden></ul>
+                </div>
+            </section>
+
+            <section class="panel" id="panel-logs" aria-label="运行日志">
+                <div class="panel-head">
+                    <div class="panel-title">
+                        <span class="panel-icon" aria-hidden="true"><svg class="icon"><use href="#i-terminal"></use></svg></span>
+                        <div>
+                            <h2>运行日志</h2>
+                            <p>最近 300 条</p>
+                        </div>
+                    </div>
+                    <div class="log-actions">
+                        <button class="btn" id="btn-copy-logs" type="button" aria-label="复制日志">
+                            <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>复制</span>
+                        </button>
+                        <button class="btn" id="btn-clear-logs" type="button" aria-label="清空日志">
+                            <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg><span>清空</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="log-terminal">
+                    <div class="log-terminal-bar">
+                        <span class="live-dot" aria-hidden="true"></span>
+                        <span class="log-count" id="log-count">0 条</span>
+                    </div>
+                    <div class="log-list" id="log-list" role="log" aria-live="polite" aria-label="运行日志" tabindex="0"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" id="modal" role="alertdialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc" tabindex="-1">
+        <button class="modal-close" id="modal-close" type="button" aria-label="关闭弹窗">
+            <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+        <div class="modal-head">
+            <div class="modal-icon" id="modal-icon" aria-hidden="true">
+                <svg class="icon"><use href="#i-alert-triangle" id="modal-icon-use"></use></svg>
+            </div>
+            <div class="modal-head-text">
+                <span class="modal-kicker" id="modal-kicker">请确认</span>
+                <h2 class="modal-title" id="modal-title"></h2>
+            </div>
+        </div>
+        <p class="modal-desc" id="modal-desc"></p>
+        <div class="impact-box" id="modal-impact">
+            <p class="impact-title" id="modal-impact-title">影响范围</p>
+            <ul class="impact-list" id="modal-impact-list"></ul>
+        </div>
+        <div class="modal-actions">
+            <button class="btn" id="modal-cancel" type="button">取消</button>
+            <button class="btn btn-primary" id="modal-confirm" type="button">确认</button>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal-backdrop modal-backdrop--wf" id="wf-backdrop" hidden>
+    <div class="modal modal-wf" id="wf-modal" role="dialog" aria-modal="true" aria-labelledby="wf-title" aria-describedby="wf-desc" tabindex="-1">
+        <div class="wf-modal-head">
+            <div class="panel-title">
+                <span class="panel-icon" aria-hidden="true"><svg class="icon"><use href="#i-zap"></use></svg></span>
+                <div>
+                    <span class="modal-kicker">初始化</span>
+                    <h2 class="modal-title" id="wf-title">正在初始化</h2>
+                </div>
+            </div>
+            <div class="wf-modal-tools">
+                <span class="chip is-accent" id="wf-badge"><span class="chip-dot"></span><span id="wf-badge-text">进行中</span></span>
+                <button class="modal-close modal-close--inline" id="wf-close" type="button" aria-label="关闭初始化窗口" hidden>
+                    <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="wf-modal-body">
+            <p class="wf-modal-desc" id="wf-desc">依次注册 WireGuard 与 MASQUE 凭证，执行期间请保持页面打开。</p>
+
+            <div class="wf-summary" id="wf-summary">
+                <div class="wf-summary-top">
+                    <span class="wf-summary-title" id="wf-summary-title">准备初始化流程…</span>
+                    <span class="wf-percent" id="wf-percent">0%</span>
+                </div>
+                <div class="progress-track" role="progressbar" id="wf-progress" aria-label="初始化流程进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="progress-fill" id="wf-progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="wf-summary-meta">
+                    <span id="wf-step-count">0 / 2 步</span>
+                    <span class="wf-meta-right">
+                        <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+                        <span id="wf-estimate">预计 10–40 秒</span>
+                    </span>
+                </div>
+            </div>
+
+            <ol class="wf-steps" id="wf-steps">
+                <li class="wf-step is-pending" data-step="wg">
+                    <div class="wf-rail" aria-hidden="true">
+                        <span class="wf-node">
+                            <span class="node-num">1</span>
+                            <svg class="icon node-check"><use href="#i-check"></use></svg>
+                            <span class="spinner node-spin"></span>
+                        </span>
+                        <span class="wf-line"></span>
+                    </div>
+                    <div class="wf-body">
+                        <div class="wf-row">
+                            <span class="wf-index">01</span>
+                            <h3 class="wf-title">注册 WireGuard 凭证</h3>
+                            <span class="wf-state">待执行</span>
+                        </div>
+                        <p class="wf-desc">注册 AmneziaWG 设备凭证并写入存储。</p>
+                        <div class="wf-metric">等待开始</div>
+                    </div>
+                </li>
+
+                <li class="wf-step is-pending" data-step="masque">
+                    <div class="wf-rail" aria-hidden="true">
+                        <span class="wf-node">
+                            <span class="node-num">2</span>
+                            <svg class="icon node-check"><use href="#i-check"></use></svg>
+                            <span class="spinner node-spin"></span>
+                        </span>
+                        <span class="wf-line"></span>
+                    </div>
+                    <div class="wf-body">
+                        <div class="wf-row">
+                            <span class="wf-index">02</span>
+                            <h3 class="wf-title">注册 MASQUE 凭证</h3>
+                            <span class="wf-state">待执行</span>
+                        </div>
+                        <p class="wf-desc">注册 MASQUE 设备凭证并写入存储。</p>
+                        <div class="wf-metric">等待前一步完成</div>
+                    </div>
+                </li>
+            </ol>
+        </div>
+
+        <div class="wf-modal-foot">
+            <p class="wf-note">
+                <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+                <span id="wf-foot-note">约需 10–40 秒，完成后保留结果供确认。</span>
+            </p>
+            <button class="btn btn-primary" id="wf-done" type="button" disabled>
+                <svg class="icon" id="wf-done-icon" aria-hidden="true" hidden><use href="#i-check"></use></svg>
+                <span class="spinner" id="wf-done-spinner" aria-hidden="true"></span>
+                <span id="wf-done-text">执行中…</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+<script src="/admin/qr.js"></script>
+<script src="/admin/app.js"></script>
+</body>
+</html>
