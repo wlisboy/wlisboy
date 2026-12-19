@@ -101,6 +101,8 @@
         wfDoneText: $("wf-done-text"),
 
         customSummary: $("custom-summary"),
+        customText: $("custom-text"),
+        btnCustomSave: $("btn-custom-save"),
         customFile: $("custom-file"),
         customFileName: $("custom-file-name"),
         customEmpty: $("custom-empty"),
@@ -714,7 +716,8 @@
         el.btnInit.disabled = state.running || !loaded;
         el.btnInitIcon.hidden = state.running;
         el.btnInitSpinner.hidden = !state.running;
-        el.btnInitText.textContent = state.running ? "初始化中…" : (ready ? "重新初始化" : "初始化注册");
+        el.btnInitText.textContent = state.running ? "初始化中…" : (ready ? "重新初始化" : "初始化");
+        setClass(el.btnInit, ready ? "btn" : "btn btn-primary");
         el.btnInit.setAttribute("aria-busy", state.running ? "true" : "false");
     }
 
@@ -732,7 +735,7 @@
         }
 
         el.qrFrame.classList.remove("is-empty");
-        el.qrCaptionText.textContent = "手机扫码导入";
+        el.qrCaptionText.textContent = "扫码导入";
         if (!force && lastQrUrl === state.subUrl) return;
 
         el.subQrBox.textContent = "";
@@ -1243,7 +1246,7 @@
                 await refreshAll(true);
                 renderQr(true);
             } catch (e2) {
-                log("刷新状态失败：" + (e2 && e2.message ? e2.message : e2), "err");
+                log("刷新失败：" + (e2 && e2.message ? e2.message : e2), "err");
             }
             renderData();
         }
@@ -1297,7 +1300,7 @@
                 kicker: "初始化",
                 icon: "i-zap",
                 iconClass: "is-accent",
-                title: "开始初始化注册？",
+                title: "开始初始化？",
                 desc: "将依次注册 WireGuard 与 MASQUE 凭证，注册请求会自动选择可用的注册服务。",
                 impactTitle: "流程说明",
                 impact: [
@@ -1443,7 +1446,7 @@
         var label = (stage === "wg" ? "WireGuard" : "MASQUE") + (which === "pub" ? " 公钥" : " 私钥");
         var value = item ? (which === "pub" ? item.publicKey : item.privateKey) : "";
         if (!value) {
-            log("尚未读取到 " + label + "，请先刷新状态", "err");
+            log("尚未读取到 " + label + "，请先刷新", "err");
             toast("尚未读取到 " + label, "err");
             return;
         }
@@ -1469,16 +1472,23 @@
     }
 
 
-    // 自定义端点只进 mihomo 订阅，上传格式由服务端严格校验
+    // 自定义端点只进 mihomo 订阅，格式由服务端严格校验
+    var customSavedCount = 0;
+
     function renderCustomMasque(body) {
         var endpoints = body && Array.isArray(body.endpoints) ? body.endpoints : [];
         var count = body && typeof body.count === "number" ? body.count : endpoints.length;
+        customSavedCount = count;
         if (el.customSummary) {
             el.customSummary.textContent = count
-                ? "已上传 " + count + " 个端点，生成 " + count * 2 + " 个节点"
-                : "尚未上传端点";
+                ? "已保存 " + count + " 个端点，生成 " + count * 2 + " 个节点"
+                : "尚未保存端点";
         }
-        if (el.btnCustomClear) el.btnCustomClear.disabled = !count;
+        if (el.customText) {
+            el.customText.value = endpoints.length
+                ? "# type:masque\n" + endpoints.join("\n")
+                : "";
+        }
         if (el.customEmpty) el.customEmpty.hidden = !!count;
         if (el.customList) {
             el.customList.textContent = "";
@@ -1510,17 +1520,29 @@
         }
     }
 
+    // 文件只读入输入框，确认后经保存提交，避免传错文件直接覆盖
     async function uploadCustomMasque(file) {
         if (!file) return;
         if (el.customFileName) el.customFileName.textContent = file.name;
-        var textValue = await file.text();
-        var r = await api("/api/custom/masque", { method: "POST", rawBody: textValue });
-        if (!r.ok) {
-            toast("上传失败：" + errOf(r), "err");
-            log("自定义端点上传失败：" + errOf(r), "err");
+        if (el.customText) el.customText.value = await file.text();
+        toast("已读入 " + file.name + "，确认后点保存", "info");
+    }
+
+    async function saveCustomMasque() {
+        var textValue = el.customText ? el.customText.value : "";
+        if (!textValue.trim()) {
+            if (customSavedCount) return clearCustomMasque();
+            toast("尚未填写端点", "info");
             return;
         }
-        toast("已上传 " + ((r.body && r.body.count) || 0) + " 个 MASQUE 端点", "ok");
+        var r = await api("/api/custom/masque", { method: "POST", rawBody: textValue });
+        if (!r.ok) {
+            toast("保存失败：" + errOf(r), "err");
+            log("自定义端点保存失败：" + errOf(r), "err");
+            return;
+        }
+        if (el.customFileName) el.customFileName.textContent = "";
+        toast("已保存 " + ((r.body && r.body.count) || 0) + " 个 MASQUE 端点", "ok");
         log("自定义 MASQUE 端点已更新：" + ((r.body && r.body.count) || 0) + " 个", "ok");
         await loadCustomMasque();
     }
@@ -1616,7 +1638,10 @@
                 runSafely(function () { return uploadCustomMasque(file); })();
             });
         }
-        if (el.btnCustomClear) el.btnCustomClear.addEventListener("click", runSafely(clearCustomMasque));
+        if (el.btnCustomSave) el.btnCustomSave.addEventListener("click", runSafely(saveCustomMasque));
+        if (el.btnCustomClear) el.btnCustomClear.addEventListener("click", function () {
+            if (el.customText) { el.customText.value = ""; el.customText.focus(); }
+        });
 
         var actions = document.querySelectorAll("[data-action]");
         for (var i = 0; i < actions.length; i++) {
@@ -1640,9 +1665,9 @@
             if (body && body.wg && body.masque) {
                 log("已检测到完整凭证，可直接拉取订阅", "ok");
             } else if (body && (body.wg || body.masque)) {
-                log("凭证不完整，点击「初始化注册」补齐缺失阶段", "info");
+                log("凭证不完整，点击「初始化」补齐缺失阶段", "info");
             } else if (body) {
-                log("凭证尚未注册，点击「初始化注册」开始初始化", "info");
+                log("凭证尚未注册，点击「初始化」开始初始化", "info");
             }
             await loadSubToken();
             renderQr(true);
