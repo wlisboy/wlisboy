@@ -106,7 +106,6 @@
         customFile: $("custom-file"),
         customFileName: $("custom-file-name"),
         customEmpty: $("custom-empty"),
-        customList: $("custom-list"),
         btnCustomUpload: $("btn-custom-upload"),
         btnCustomClear: $("btn-custom-clear"),
         customWgSummary: $("custom-wg-summary"),
@@ -115,7 +114,6 @@
         customWgFile: $("custom-wg-file"),
         customWgFileName: $("custom-wg-file-name"),
         customWgEmpty: $("custom-wg-empty"),
-        customWgList: $("custom-wg-list"),
         btnCustomWgUpload: $("btn-custom-wg-upload"),
         btnCustomWgClear: $("btn-custom-wg-clear"),
 
@@ -1475,15 +1473,13 @@
             type: "masque", label: "MASQUE", nodesPer: 2, savedCount: 0,
             summary: el.customSummary, text: el.customText, save: el.btnCustomSave,
             file: el.customFile, fileName: el.customFileName, empty: el.customEmpty,
-            list: el.customList, upload: el.btnCustomUpload, clear: el.btnCustomClear,
-            nodeNames: function (i) { return "MASQUE_H2-C" + (i + 1) + " · MASQUE_H3-C" + (i + 1); }
+            upload: el.btnCustomUpload, clear: el.btnCustomClear
         },
         {
             type: "wireguard", label: "WireGuard", nodesPer: 1, savedCount: 0,
             summary: el.customWgSummary, text: el.customWgText, save: el.btnCustomWgSave,
             file: el.customWgFile, fileName: el.customWgFileName, empty: el.customWgEmpty,
-            list: el.customWgList, upload: el.btnCustomWgUpload, clear: el.btnCustomWgClear,
-            nodeNames: function (i) { return "AmneziaWG-C" + (i + 1); }
+            upload: el.btnCustomWgUpload, clear: el.btnCustomWgClear
         }
     ];
 
@@ -1498,21 +1494,6 @@
         }
         if (kind.text) kind.text.value = endpoints.length ? endpoints.join("\n") : "";
         if (kind.empty) kind.empty.hidden = !!count;
-        if (kind.list) {
-            kind.list.textContent = "";
-            kind.list.hidden = !endpoints.length;
-            endpoints.forEach(function (endpoint, index) {
-                var li = document.createElement("li");
-                var left = document.createElement("span");
-                left.textContent = endpoint;
-                var right = document.createElement("span");
-                right.className = "custom-node-names";
-                right.textContent = kind.nodeNames(index);
-                li.appendChild(left);
-                li.appendChild(right);
-                kind.list.appendChild(li);
-            });
-        }
     }
 
     async function loadCustomKind(kind) {
