@@ -1427,19 +1427,6 @@
             return;
         }
 
-        var ok = await openConfirm({
-            kicker: "会话",
-            icon: "i-logout",
-            iconClass: "is-neutral",
-            title: "退出当前登录？",
-            desc: "退出后需要重新输入管理员密码才能进入控制台",
-            impact: [],
-            confirmText: "退出登录",
-            confirmClass: "btn-dark",
-            cancelText: "取消"
-        });
-        if (!ok) return;
-
         state.redirected = true; // 主动退出：不再触发会话失效的二次跳转
         try {
             await api("/api/logout", { method: "POST" });
