@@ -76,6 +76,7 @@ button { font: inherit; }
 .icon-fill { fill: currentColor; stroke: none; }
 .icon-external { width: 12px; height: 12px; }
 .spin { animation: spin .8s linear infinite; }
+[hidden] { display: none !important; }
 .spinner {
     display: inline-block; width: 14px; height: 14px; flex: none; border-radius: 50%;
     border: 2px solid currentColor; border-right-color: transparent;
@@ -170,7 +171,7 @@ main { display: grid; gap: 16px; }
 .panel-title p { margin: 4px 0 0; color: var(--faint); font-size: 13px; }
 
 /* 订阅 */
-.sub-layout { display: flex; gap: 24px; padding: 16px 24px 24px; }
+.sub-layout { display: flex; gap: 24px; padding: 16px 24px 24px; align-items: flex-start; }
 .sub-main { flex: 1; min-width: 0; }
 .url-box { display: flex; gap: 8px; }
 .url-box input {
@@ -188,8 +189,9 @@ main { display: grid; gap: 16px; }
     width: 147px; height: 147px; border: 1px solid var(--line);
     border-radius: 8px; display: grid; place-items: center; background: #fff; overflow: hidden; padding: 10px;
 }
+.sub-qr-box { width: 125px; height: 125px; }
 .qr-frame canvas, .qr-frame img, .qr-frame svg, .sub-qr-box canvas, .sub-qr-box img, .sub-qr-box svg {
-    max-width: 100%; max-height: 100%; display: block;
+    width: 125px; height: 125px; display: block;
 }
 .qr-placeholder { color: var(--faint); display: grid; gap: 6px; place-items: center; font-size: 12.5px; }
 .qr-placeholder .icon { width: 28px; height: 28px; }
