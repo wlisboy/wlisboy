@@ -5537,3 +5537,8 @@ html[data-theme="dark"] .uc-addr:focus-within { box-shadow: 0 0 0 3px rgba(122, 
     .grid-2 { grid-template-columns: 1fr; }
     .uc-proto { width: 104px; }
 }
+.consent-check { border-radius: 6px; background: var(--surface); }
+.consent-check:hover { background: var(--bg-subtle); }
+.consent-check:has(.consent-checkbox:checked) {
+    border-color: var(--ink); background: var(--surface-2); color: var(--ink);
+}
