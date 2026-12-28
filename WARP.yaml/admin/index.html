@@ -6,14 +6,14 @@
 <meta name="color-scheme" content="light dark">
 <title>订阅控制台 · WARP.yaml</title>
 <script>
-/* 主题须在样式解析前确定，避免首屏闪烁 */
+/* 主题在样式解析前确定，避免首屏闪一帧旧主题：缓存优先，首次加载跟随系统并立即写入缓存。 */
 (function () {
     var KEY = "warp.theme";
     var theme = null;
-    try { theme = window.localStorage.getItem(KEY); } catch (e) {}
+    try { theme = window.localStorage.getItem(KEY); } catch (e) { /* 缓存不可读 */ }
     if (theme !== "light" && theme !== "dark") {
         theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        try { window.localStorage.setItem(KEY, theme); } catch (e) {}
+        try { window.localStorage.setItem(KEY, theme); } catch (e) { /* 缓存不可写 */ }
     }
     document.documentElement.setAttribute("data-theme", theme);
 })();
@@ -24,10 +24,10 @@
 
 <a class="skip-link" href="#main-content">跳到主要内容</a>
 
-
+<!-- SVG icon sprite（内联，无外链） -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><rect x="11" y="1.8" width="2" height="3.4" rx="1"/><rect x="11" y="18.8" width="2" height="3.4" rx="1"/><rect x="1.8" y="11" width="3.4" height="2" rx="1"/><rect x="18.8" y="11" width="3.4" height="2" rx="1"/><rect x="11" y="1.8" width="2" height="3.4" rx="1" transform="rotate(45 12 12)"/><rect x="11" y="18.8" width="2" height="3.4" rx="1" transform="rotate(45 12 12)"/><rect x="1.8" y="11" width="3.4" height="2" rx="1" transform="rotate(45 12 12)"/><rect x="18.8" y="11" width="3.4" height="2" rx="1" transform="rotate(45 12 12)"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.6 14.2A8.8 8.8 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.4 10.4 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13.2A8.6 8.6 0 1 1 10.8 3.5a7 7 0 0 0 9.7 9.7z"/></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-14.6 5.9L3 15.5"/><path d="M3.5 12a8.5 8.5 0 0 1 14.6-5.9L21 8.5"/><path d="M3 20.5v-5h5"/><path d="M21 3.5v5h-5"/></symbol>
     <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
     <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h8l-1 8 11-13h-8l0-7z"/></symbol>
@@ -35,9 +35,14 @@
     <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13.5a4.5 4.5 0 0 0 6.7.4l2.6-2.6a4.5 4.5 0 0 0-6.4-6.4l-1.5 1.5"/><path d="M14 10.5a4.5 4.5 0 0 0-6.7-.4l-2.6 2.6a4.5 4.5 0 0 0 6.4 6.4l1.5-1.5"/></symbol>
     <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-5-6-5"/><path d="M12 19h8"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 21.5s7.8-3.6 7.8-9.8V5.2L12 2.2 4.2 5.2v6.5c0 6.2 7.8 9.8 7.8 9.8z"/><path d="m8.7 11.9 2.3 2.3 4.4-4.6"/></symbol>
+    <symbol id="i-nodes" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="m6.9 7.3 3.8 8.6"/><path d="m17.1 7.3-3.8 8.6"/><path d="M7.2 6h9.6"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.2V12l3.2 1.9"/></symbol>
     <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .8C5.7.8.6 5.9.6 12.2c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.7 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.5-.3-5.2-1.3-5.2-5.6 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.7 5.3-5.2 5.6.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6a11.4 11.4 0 0 0 7.8-10.8C23.4 5.9 18.3.8 12 .8z"/></symbol>
     <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+    <!-- Telegram 官方 Logo 造型（Simple Icons 收录的官方 mark，24×24）：实心圆徽标 + 中间纸飞机镂空。
+         填充型图标，引用处需配 class="icon icon-fill"，让圆底以 currentColor 实心、纸飞机透出背景。 -->
+    <symbol id="i-telegram" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+    <symbol id="i-version" viewBox="0 0 24 24"><path d="M12.4 3.2A2 2 0 0 0 11 2.6H4.4a1.9 1.9 0 0 0-1.9 1.9v6.6a1.9 1.9 0 0 0 .55 1.34l8.05 8.05a2.2 2.2 0 0 0 3.12 0l6.28-6.28a2.2 2.2 0 0 0 0-3.12z"/><circle cx="7.6" cy="7.6" r="1.6"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.3 2.5 2.5 5.1-5.4"/></symbol>
@@ -45,35 +50,58 @@
     <symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="M10.3 4 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0z"/><path d="M12 9v4.2"/><path d="M12 16.8h.01"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.8h.01"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
-    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m3.5 3.5 17 17"/><path d="M10.6 5.7A10.9 10.9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17.3 17.3 0 0 1-3.2 4.1"/><path d="M6.7 6.8C4 8.8 2.5 12 2.5 12s3.5 6.5 9.5 6.5c1.8 0 3.4-.5 4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10.5" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.8v2.4"/></symbol>
     <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3z"/><path d="M20 14h1v1"/><path d="M14 20h1"/><path d="M18.5 18.5h2.5v2.5h-2.5z"/></symbol>
     <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="m8 10 4 4 4-4"/><path d="M4 19.5h16"/></symbol>
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6.5 7 7.4 19a2 2 0 0 0 2 1.8h5.2a2 2 0 0 0 2-1.8L17.5 7"/><path d="M9 7V4.5h6V7"/></symbol>
     <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2L3 8.5"/><path d="M3 3.5v5h5"/></symbol>
+    <!-- 链式管理重设计新增：密码显隐 / 下拉箭头（i-pin 随 CM 空态改用 i-pool 一并移除） -->
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-2.9 3.6"/><path d="M6.3 7.9A16.7 16.7 0 0 0 2.5 12S6 18 12 18c1.4 0 2.7-.3 3.9-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <!-- 链式管理 v2 新增：页签图标 / 拖拽手柄 / 落位箭头 / 手势 / 撤销（实心圆点组由 symbol 内部显式声明 fill） -->
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2.5v4"/><path d="M15 2.5v4"/><path d="M6.5 6.5h11v3.3a5.5 5.5 0 0 1-11 0V6.5z"/><path d="M12 15.3v6.2"/></symbol>
+    <symbol id="i-pool" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6"/><path d="M4.5 11.5v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="9" cy="6.5" r="1.6"/><circle cx="15" cy="6.5" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="17.5" r="1.6"/><circle cx="15" cy="17.5" r="1.6"/></g></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 4.5v13"/><path d="m6.8 12.3 5.2 5.2 5.2-5.2"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
 </svg>
 
 <div class="app-frame">
 
-    
+    <!-- 顶部栏：品牌 + 常用操作，移动端自动收为图标 -->
     <header class="topbar">
         <div class="topbar-inner">
             <a class="brand" href="#main-content" aria-label="回到页首">
-                <span class="brand-mark" aria-hidden="true">W</span>
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M4.5 8.5 8 16l4-7 4 7 3.5-7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
                 <span class="brand-word">WARP<em>.yaml</em></span>
             </a>
 
-            <a class="icon-btn" href="https://github.com/CMToolbox/Warp.yaml" target="_blank" rel="noopener noreferrer" aria-label="项目源码（GitHub，新窗口打开）" title="项目源码">
-                <svg class="icon icon-fill icon-gh" aria-hidden="true"><use href="#i-github"></use></svg>
-            </a>
-
             <div class="topbar-actions">
-                <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换到夜间模式" title="切换到夜间模式">
-                    <svg class="icon icon-fill icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
-                    <svg class="icon icon-fill icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+                <a class="topbar-link" href="https://github.com/CMToolbox/Warp.yaml" target="_blank" rel="noopener noreferrer" aria-label="项目源码（GitHub，新窗口打开）" title="项目源码（GitHub）">
+                    <svg class="icon icon-fill" aria-hidden="true"><use href="#i-github"></use></svg>
+                    <span>项目源码</span>
+                    <svg class="icon icon-external" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+                </a>
+                <span class="topbar-sep" aria-hidden="true"></span>
+                <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到夜间模式" title="切换到夜间模式">
+                    <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+                    <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+                    <span class="theme-label" data-theme-label>夜间模式</span>
                 </button>
-                <button class="btn" id="btn-logout" type="button">退出</button>
+                <button class="btn topbar-btn" id="btn-refresh" type="button" aria-label="刷新状态" title="刷新状态">
+                    <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                    <span class="btn-label">刷新状态</span>
+                </button>
+                <button class="btn topbar-btn" id="btn-logout" type="button" aria-label="退出登录" title="退出登录">
+                    <svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg>
+                    <span class="btn-label">退出</span>
+                </button>
             </div>
         </div>
     </header>
@@ -81,56 +109,119 @@
     <div class="frame-content">
         <main id="main-content">
 
+            <!-- 页头：状态胶囊与标题同一行组 -->
             <header class="page-head">
                 <div class="title-row">
-                    <h1>订阅控制台</h1>
+                    <p class="eyebrow">WARP.YAML / CONSOLE</p>
                     <span class="status-pill" id="global-status" role="status">
                         <span class="live-dot" aria-hidden="true"></span>
                         <span id="global-status-text">正在读取状态…</span>
                     </span>
-                    <div class="title-actions">
-                        <button class="btn" id="btn-refresh" type="button">
-                            <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg><span>刷新</span>
-                        </button>
-                        <button class="btn btn-primary" id="btn-init" type="button" disabled aria-busy="false">
-                            <svg class="icon" id="btn-init-icon" aria-hidden="true" hidden><use href="#i-refresh"></use></svg>
-                            <span class="spinner" id="btn-init-spinner" aria-hidden="true" hidden></span>
-                            <span id="btn-init-text">初始化</span>
-                        </button>
-                    </div>
                 </div>
+                <h1>订阅控制台</h1>
+                <p>复制或扫码导入订阅；初始化与凭证管理按需使用。</p>
             </header>
 
-            
-            <section class="panel" id="panel-sub" aria-label="订阅">
+            <!-- 概览：四张状态卡片置顶 -->
+            <section class="stats-grid" aria-label="实例概览">
+                <article class="stat" id="stat-creds-card">
+                    <div class="stat-top">
+                        <span class="stat-label">凭证状态</span>
+                        <span class="stat-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"></use></svg></span>
+                    </div>
+                    <div class="stat-value">
+                        <span id="stat-creds-value">— / 2</span>
+                        <span class="unit" id="stat-creds-unit">读取中</span>
+                    </div>
+                    <div class="stat-sub">
+                        <span class="mini-state is-off" id="stat-wg">WireGuard</span>
+                        <span class="dot-sep" aria-hidden="true"></span>
+                        <span class="mini-state is-off" id="stat-masque">MASQUE</span>
+                    </div>
+                </article>
+
+                <article class="stat" id="stat-sub-card">
+                    <div class="stat-top">
+                        <span class="stat-label">订阅链接</span>
+                        <span class="stat-icon" aria-hidden="true"><svg class="icon"><use href="#i-link"></use></svg></span>
+                    </div>
+                    <div class="stat-value is-text">
+                        <span id="stat-sub-value">读取中</span>
+                    </div>
+                    <div class="stat-sub">
+                        <span id="stat-sub-text">正在读取订阅链接</span>
+                        <span class="mono" id="stat-sub-mask">token ····</span>
+                    </div>
+                </article>
+
+                <article class="stat">
+                    <div class="stat-top">
+                        <span class="stat-label">节点规模</span>
+                        <span class="stat-icon" aria-hidden="true"><svg class="icon"><use href="#i-nodes"></use></svg></span>
+                    </div>
+                    <div class="stat-value">
+                        <span id="stat-node-total">98</span>
+                        <span class="unit">个节点</span>
+                    </div>
+                    <div class="stat-sub">
+                        <span id="stat-node-awg">AWG 42</span>
+                        <span class="dot-sep" aria-hidden="true"></span>
+                        <span id="stat-node-h2">H2 28</span>
+                        <span class="dot-sep" aria-hidden="true"></span>
+                        <span id="stat-node-h3">H3 28</span>
+                    </div>
+                </article>
+
+                <article class="stat" id="stat-init-card">
+                    <div class="stat-top">
+                        <span class="stat-label">最近初始化</span>
+                        <span class="stat-icon" aria-hidden="true"><svg class="icon"><use href="#i-clock"></use></svg></span>
+                    </div>
+                    <div class="stat-value" id="stat-init-value-wrap">
+                        <span id="stat-init-value">—</span>
+                        <span class="unit" id="stat-init-unit">读取中</span>
+                    </div>
+                    <div class="stat-sub">
+                        <span id="stat-init-time">正在读取状态</span>
+                    </div>
+                </article>
+            </section>
+
+            <!-- 订阅分发：紧接概览卡片，首屏主要操作 -->
+            <section class="panel panel-hero" aria-label="订阅分发">
                 <div class="panel-head">
                     <div class="panel-title">
+                        <span class="panel-icon" aria-hidden="true"><svg class="icon"><use href="#i-link"></use></svg></span>
                         <div>
-                            <h2>订阅链接</h2>
-                            <p id="sub-nodes">98 个节点 · AWG 42 · H2 28 · H3 28</p>
+                            <h2>订阅分发</h2>
+                            <p>复制链接或扫码导入 mihomo / Clash Meta 客户端</p>
                         </div>
                     </div>
+                    <span class="chip is-muted" id="sub-badge"><span class="chip-dot"></span><span id="sub-badge-text">读取中</span></span>
                 </div>
 
                 <div class="sub-layout">
                     <div class="sub-main">
+                        <label class="url-label" for="sub-url">订阅地址</label>
                         <div class="url-box">
                             <input id="sub-url" type="text" readonly spellcheck="false" placeholder="正在读取订阅链接…" aria-label="订阅地址">
-                            <button class="btn btn-dark" id="btn-copy-sub" type="button" disabled>复制</button>
+                            <button class="btn btn-dark" id="btn-copy-sub" type="button" disabled>
+                                <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>复制链接</span>
+                            </button>
                         </div>
 
                         <div class="sub-toolbar">
                             <div class="sub-actions">
                                 <button class="btn" id="btn-import-clash" type="button" disabled>
-                                    导入 Clash
+                                    <svg class="icon" aria-hidden="true"><use href="#i-import"></use></svg><span>导入 Clash</span>
                                 </button>
                                 <button class="btn" id="btn-import-shadowrocket" type="button" disabled>
-                                    导入小火箭
+                                    <svg class="icon" aria-hidden="true"><use href="#i-import"></use></svg><span>导入小火箭</span>
                                 </button>
                             </div>
                             <p class="sub-hint">
                                 <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
-                                <span>链接包含访问凭据，请勿公开分享</span>
+                                <span>订阅链接包含访问凭据，请勿公开分享；重置后请重新导入客户端。</span>
                             </p>
                         </div>
                     </div>
@@ -139,10 +230,12 @@
                         <div class="qr-frame sub-qr is-empty" id="qr-frame">
                             <div class="qr-placeholder">
                                 <svg class="icon" aria-hidden="true"><use href="#i-qr"></use></svg>
+                                <span>初始化后生成</span>
                             </div>
                             <div class="sub-qr-box" id="sub-qr-box"></div>
                         </div>
                         <div class="qr-caption">
+                            <svg class="icon" aria-hidden="true"><use href="#i-qr"></use></svg>
                             <span id="qr-caption-text">初始化后生成</span>
                         </div>
                     </div>
@@ -151,32 +244,38 @@
                 <div class="danger-zone">
                     <div class="danger-copy">
                         <strong>重置订阅链接</strong>
-                        <span>旧链接立即失效，已导入的客户端需重新添加</span>
+                        <span>旧链接会立即失效，所有已导入的客户端都需要重新添加。</span>
                     </div>
-                    <button class="btn btn-danger" id="btn-reset-sub" type="button" disabled>重置</button>
+                    <button class="btn btn-danger" id="btn-reset-sub" type="button" disabled>
+                        <svg class="icon" aria-hidden="true"><use href="#i-rotate"></use></svg><span>重置链接</span>
+                    </button>
                 </div>
             </section>
 
-            
-            <section class="panel panel--cred" id="panel-cred" aria-label="WARP 凭证">
+            <!-- WARP 凭证：初始化入口收在此面板底部 -->
+            <section class="panel" aria-label="WARP 凭证">
                 <div class="panel-head">
                     <div class="panel-title">
+                        <span class="panel-icon" aria-hidden="true"><svg class="icon"><use href="#i-key"></use></svg></span>
                         <div>
                             <h2>WARP 凭证</h2>
+                            <p>设备标识与密钥，明文展示便于复制</p>
                         </div>
                     </div>
+                    <span class="chip is-muted" id="cred-badge"><span class="chip-dot"></span><span id="cred-badge-text">读取中</span></span>
                 </div>
 
                 <div class="cred-list">
                     <article class="cred is-empty" data-cred="wg" aria-label="WireGuard 凭证">
                         <div class="cred-head">
+                            <span class="cred-badge" aria-hidden="true">WG</span>
                             <div class="cred-name-wrap">
                                 <h3 class="cred-name">WireGuard</h3>
                                 <p class="cred-sub" id="cred-wg-nodes">AmneziaWG · 42 个节点</p>
                             </div>
                             <span class="chip is-warn" data-cred-state><span class="chip-dot"></span><span data-cred-state-text>未注册</span></span>
                         </div>
-                        
+                        <p class="cred-empty">尚未注册，完成初始化后生成凭证与密钥。</p>
                         <div class="cred-meta">
                             <div class="meta-item">
                                 <span class="meta-label">设备 ID</span>
@@ -189,10 +288,10 @@
                         </div>
                         <div class="key-group">
                             <div class="key-label-row">
-                                <span class="key-label"><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg>公钥</span>
+                                <span class="key-label"><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg>公钥<span class="key-label-en" lang="en">Public-Key</span></span>
                                 <div class="key-actions">
                                     <button class="mini-btn" type="button" data-action="copy-pub" data-cred="wg" aria-label="复制 WireGuard 公钥">
-                                        复制
+                                        <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>复制</span>
                                     </button>
                                 </div>
                             </div>
@@ -200,13 +299,10 @@
                         </div>
                         <div class="key-group">
                             <div class="key-label-row">
-                                <span class="key-label"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>私钥</span>
+                                <span class="key-label"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>私钥<span class="key-label-en" lang="en">Private-Key</span></span>
                                 <div class="key-actions">
-                                    <button class="mini-btn" type="button" data-action="toggle-priv" data-cred="wg" aria-pressed="false" aria-label="显示 WireGuard 私钥">
-                                        <svg class="icon" data-eye-icon aria-hidden="true"><use href="#i-eye"></use></svg><span data-toggle-text>显示</span>
-                                    </button>
                                     <button class="mini-btn" type="button" data-action="copy-priv" data-cred="wg" aria-label="复制 WireGuard 私钥">
-                                        复制
+                                        <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>复制</span>
                                     </button>
                                 </div>
                             </div>
@@ -216,13 +312,14 @@
 
                     <article class="cred is-empty" data-cred="masque" aria-label="MASQUE 凭证">
                         <div class="cred-head">
+                            <span class="cred-badge is-masque" aria-hidden="true">MQ</span>
                             <div class="cred-name-wrap">
                                 <h3 class="cred-name">MASQUE</h3>
                                 <p class="cred-sub" id="cred-masque-nodes">MASQUE H2 / H3 · 56 个节点</p>
                             </div>
                             <span class="chip is-warn" data-cred-state><span class="chip-dot"></span><span data-cred-state-text>未注册</span></span>
                         </div>
-                        
+                        <p class="cred-empty">尚未注册，完成初始化后生成凭证与密钥。</p>
                         <div class="cred-meta">
                             <div class="meta-item">
                                 <span class="meta-label">设备 ID</span>
@@ -235,10 +332,10 @@
                         </div>
                         <div class="key-group">
                             <div class="key-label-row">
-                                <span class="key-label"><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg>公钥</span>
+                                <span class="key-label"><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg>公钥<span class="key-label-en" lang="en">Public-Key</span></span>
                                 <div class="key-actions">
                                     <button class="mini-btn" type="button" data-action="copy-pub" data-cred="masque" aria-label="复制 MASQUE 公钥">
-                                        复制
+                                        <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>复制</span>
                                     </button>
                                 </div>
                             </div>
@@ -246,13 +343,10 @@
                         </div>
                         <div class="key-group">
                             <div class="key-label-row">
-                                <span class="key-label"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>私钥</span>
+                                <span class="key-label"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>私钥<span class="key-label-en" lang="en">Private-Key</span></span>
                                 <div class="key-actions">
-                                    <button class="mini-btn" type="button" data-action="toggle-priv" data-cred="masque" aria-pressed="false" aria-label="显示 MASQUE 私钥">
-                                        <svg class="icon" data-eye-icon aria-hidden="true"><use href="#i-eye"></use></svg><span data-toggle-text>显示</span>
-                                    </button>
                                     <button class="mini-btn" type="button" data-action="copy-priv" data-cred="masque" aria-label="复制 MASQUE 私钥">
-                                        复制
+                                        <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>复制</span>
                                     </button>
                                 </div>
                             </div>
@@ -261,97 +355,110 @@
                     </article>
                 </div>
 
-                <p class="cred-note">
-                    <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
-                    <span>私钥默认掩码，复制前确认周围环境安全</span>
-                </p>
-
                 <div class="cred-actions">
                     <p class="cred-action-note">
                         <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
                         <span id="cred-action-note">正在读取实例状态…</span>
                     </p>
+                    <button class="btn btn-primary" id="btn-init" type="button" disabled aria-busy="false">
+                        <svg class="icon" id="btn-init-icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                        <span class="spinner" id="btn-init-spinner" aria-hidden="true" hidden></span>
+                        <span id="btn-init-text">初始化注册</span>
+                    </button>
                 </div>
             </section>
 
-            <section class="panel" id="panel-custom-wg" aria-label="自定义 WireGuard 端点">
+            <!-- 链式管理：由 app.js 在 /version 构建号达标后移除 hidden 并初始化（低版本后端保持隐藏） -->
+            <section class="panel" aria-label="链式管理" id="chain-panel" hidden>
                 <div class="panel-head">
                     <div class="panel-title">
+                        <span class="panel-icon" aria-hidden="true"><svg class="icon"><use href="#i-zap"></use></svg></span>
                         <div>
-                            <h2>自定义 WireGuard 端点</h2>
-                            <p id="custom-wg-summary">正在读取…</p>
+                            <h2>链式管理</h2>
+                            <p>已内置 VPN Gate 住宅节点链式代理</p>
                         </div>
                     </div>
-                </div>
-                <div class="custom-body">
-                    <div class="ta-wrap">
-                        <textarea id="custom-wg-text" spellcheck="false" aria-label="自定义 WireGuard 端点" placeholder="每行一个地址与端口
-1.0.0.1:2408
-[2606:4700::]:2408
-cf.090227.xyz:2408"></textarea>
-                        <button class="ta-clear" id="btn-custom-wg-clear" type="button" title="清空输入框">清空</button>
+                    <div class="chain-head-actions">
+                        <button class="btn" id="btn-chain-test-all" type="button">
+                            <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg><span>全部测试</span>
+                        </button>
+                        <button class="btn btn-primary" id="btn-chain-add" type="button">
+                            <svg class="icon" aria-hidden="true"><use href="#i-zap"></use></svg><span>添加代理</span>
+                        </button>
                     </div>
-                    <div class="custom-actions">
-                        <button class="btn btn-primary" id="btn-custom-wg-save" type="button">保存</button>
-                        <input id="custom-wg-file" type="file" accept=".txt,text/plain" hidden>
-                        <button class="btn" id="btn-custom-wg-upload" type="button">上传</button>
-                        <span class="custom-file-name" id="custom-wg-file-name"></span>
-                    </div>
-                    <p class="custom-empty" id="custom-wg-empty">尚未保存，每个端点生成一个 AmneziaWG 节点，仅进入 mihomo 订阅</p>
                 </div>
+                <div class="chain-meta" id="chain-meta">
+                    <p class="chain-summary" id="chain-summary">尚未添加链式落地节点</p>
+                    <span class="chain-order-tip">
+                        <svg class="icon" aria-hidden="true"><use href="#i-hand"></use></svg>
+                        <span class="tip-desktop">按住卡片拖动排序 · 键盘按空格提起</span>
+                        <span class="tip-touch">长按卡片 0.4 秒即可拖动排序</span>
+                    </span>
+                </div>
+                <div class="chain-list" id="chain-list" role="list" aria-label="链式落地节点（可拖动排序）"></div>
+                <div class="chain-empty" id="chain-empty">
+                    <span class="empty-ico" aria-hidden="true"><svg class="icon"><use href="#i-link"></use></svg></span>
+                    <p class="empty-title">还没有链式落地节点</p>
+                    <p class="empty-desc">点击右上角「添加代理」，支持自定义代理或从 CM 代理池挑选。</p>
+                </div>
+                <p class="chain-note">
+                    <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+                    <span>延迟是 Cloudflare 边缘节点到代理的探测耗时，仅用于判断节点是否可用，不代表实际使用速度；点击卡片上的 IP 可复制。</span>
+                </p>
             </section>
 
-            <section class="panel" id="panel-custom" aria-label="自定义 MASQUE 端点">
+            <!-- 运行日志 -->
+            <section class="panel panel-logs" aria-label="运行日志">
                 <div class="panel-head">
                     <div class="panel-title">
+                        <span class="panel-icon" aria-hidden="true"><svg class="icon"><use href="#i-terminal"></use></svg></span>
                         <div>
-                            <h2>自定义 MASQUE 端点</h2>
-                            <p id="custom-summary">正在读取…</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="custom-body">
-                    <div class="ta-wrap">
-                        <textarea id="custom-text" spellcheck="false" aria-label="自定义 MASQUE 端点" placeholder="每行一个地址与端口
-1.0.0.1:443
-[2606:4700::]:443
-cf.090227.xyz:443"></textarea>
-                        <button class="ta-clear" id="btn-custom-clear" type="button" title="清空输入框">清空</button>
-                    </div>
-                    <div class="custom-actions">
-                        <button class="btn btn-primary" id="btn-custom-save" type="button">保存</button>
-                        <input id="custom-file" type="file" accept=".txt,text/plain" hidden>
-                        <button class="btn" id="btn-custom-upload" type="button">上传</button>
-                        <span class="custom-file-name" id="custom-file-name"></span>
-                    </div>
-                    <p class="custom-empty" id="custom-empty">尚未保存，每个端点生成 MASQUE_H2 与 MASQUE_H3 两个节点，仅进入 mihomo 订阅</p>
-                </div>
-            </section>
-
-            <section class="panel panel--logs" id="panel-logs" aria-label="运行日志">
-                <div class="panel-head">
-                    <div class="panel-title">
-                        <div>
-                            <h2>运行日志 <span class="log-head-meta">· 最近 300 条 · <span id="log-count">0 条</span></span></h2>
+                            <h2>运行日志</h2>
+                            <p>保留最近 300 条运行记录</p>
                         </div>
                     </div>
                     <div class="log-actions">
-                        <button class="tbtn" id="btn-copy-logs" type="button" aria-label="复制日志">
-                            复制
+                        <button class="btn" id="btn-copy-logs" type="button" aria-label="复制日志">
+                            <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>复制</span>
+                        </button>
+                        <button class="btn" id="btn-clear-logs" type="button" aria-label="清空日志">
+                            <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg><span>清空</span>
                         </button>
                     </div>
                 </div>
 
                 <div class="log-terminal">
-                    <button class="log-clear" id="btn-clear-logs" type="button" aria-label="清空日志">清空</button>
+                    <div class="log-terminal-bar">
+                        <span class="live-dot" aria-hidden="true"></span>
+                        <span>Log Stream</span>
+                        <span class="log-count" id="log-count">0 条</span>
+                    </div>
                     <div class="log-list" id="log-list" role="log" aria-live="polite" aria-label="运行日志" tabindex="0"></div>
                 </div>
             </section>
         </main>
+
+        <footer class="page-foot">
+            <div class="foot-brand">
+                <span>WARP.yaml</span>
+                <span class="dot-sep" aria-hidden="true"></span>
+                <span>WARP → mihomo 订阅生成</span>
+            </div>
+            <!-- 页脚右侧：TG 技术交流群（左） + 版本号（右，点它进 GitHub 项目地址） -->
+            <div class="foot-links">
+                <a class="foot-tg" href="https://t.me/CMLiussss" target="_blank" rel="noopener noreferrer" aria-label="CM 技术交流群" title="CM 技术交流群">
+                    <svg class="icon icon-fill" aria-hidden="true"><use href="#i-telegram"></use></svg>
+                </a>
+                <a class="foot-version" id="foot-version" href="https://github.com/CMToolbox/Warp.yaml" target="_blank" rel="noopener noreferrer" title="GitHub 项目地址">
+                    <svg class="icon" aria-hidden="true"><use href="#i-version"></use></svg>
+                    <span class="foot-version-text" id="foot-version-text">v1.0.0</span>
+                </a>
+            </div>
+        </footer>
     </div>
 </div>
 
-
+<!-- 确认弹窗（关键操作二次确认） -->
 <div class="modal-backdrop" id="modal-backdrop" hidden>
     <div class="modal" id="modal" role="alertdialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc" tabindex="-1">
         <button class="modal-close" id="modal-close" type="button" aria-label="关闭弹窗">
@@ -362,7 +469,7 @@ cf.090227.xyz:443"></textarea>
                 <svg class="icon"><use href="#i-alert-triangle" id="modal-icon-use"></use></svg>
             </div>
             <div class="modal-head-text">
-                <span class="modal-kicker" id="modal-kicker">请确认</span>
+                <span class="modal-kicker" id="modal-kicker">Confirm</span>
                 <h2 class="modal-title" id="modal-title"></h2>
             </div>
         </div>
@@ -371,6 +478,32 @@ cf.090227.xyz:443"></textarea>
             <p class="impact-title" id="modal-impact-title">影响范围</p>
             <ul class="impact-list" id="modal-impact-list"></ul>
         </div>
+        <!-- 条款同意区：仅初始化注册类确认弹窗展示（openConfirm({requireConsent:true})），
+             其它确认弹窗保持隐藏，避免用户对无关操作做出「已同意条款」的意思表示 -->
+        <div class="consent-box" id="modal-consent" hidden>
+            <p class="consent-title">Cloudflare 1.1.1.1/WARP 条款同意</p>
+            <ul class="consent-points">
+                <li>初始化会为设备生成 WireGuard / MASQUE 配置，导入客户端后由 VPN 接管并加密设备的网络流量。</li>
+                <li>注册会向 Cloudflare 的 WARP 注册服务申请设备凭证，并把凭证保存到本实例存储，用于生成订阅链接。</li>
+                <li>官方条款与隐私政策仅有英文原版，中文仅为要点摘要，不构成条文改写；请以官网原文为准。</li>
+            </ul>
+            <p class="consent-links">
+                <a class="consent-link" href="https://www.cloudflare.com/application/terms/" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg>
+                    <span>应用程序服务条款</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+                </a>
+                <a class="consent-link" href="https://www.cloudflare.com/application/privacypolicy/" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg>
+                    <span>应用程序隐私政策</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+                </a>
+            </p>
+            <label class="consent-check" for="modal-consent-check">
+                <input class="consent-checkbox" id="modal-consent-check" type="checkbox">
+                <span class="consent-check-text">我已阅读并同意 Cloudflare 1.1.1.1/WARP 的应用程序服务条款与隐私政策</span>
+            </label>
+        </div>
         <div class="modal-actions">
             <button class="btn" id="modal-cancel" type="button">取消</button>
             <button class="btn btn-primary" id="modal-confirm" type="button">确认</button>
@@ -378,14 +511,14 @@ cf.090227.xyz:443"></textarea>
     </div>
 </div>
 
-
+<!-- 初始化流程弹窗：始终在 DOM，但仅执行期间出现（运行中不可关闭） -->
 <div class="modal-backdrop modal-backdrop--wf" id="wf-backdrop" hidden>
     <div class="modal modal-wf" id="wf-modal" role="dialog" aria-modal="true" aria-labelledby="wf-title" aria-describedby="wf-desc" tabindex="-1">
         <div class="wf-modal-head">
             <div class="panel-title">
                 <span class="panel-icon" aria-hidden="true"><svg class="icon"><use href="#i-zap"></use></svg></span>
                 <div>
-                    <span class="modal-kicker">初始化</span>
+                    <span class="modal-kicker">Initialization Workflow</span>
                     <h2 class="modal-title" id="wf-title">正在初始化</h2>
                 </div>
             </div>
@@ -398,7 +531,7 @@ cf.090227.xyz:443"></textarea>
         </div>
 
         <div class="wf-modal-body">
-            <p class="wf-modal-desc" id="wf-desc">依次注册 WireGuard 与 MASQUE 凭证，执行期间请保持页面打开</p>
+            <p class="wf-modal-desc" id="wf-desc">依次注册 WireGuard 与 MASQUE 凭证。执行期间请保持页面打开。</p>
 
             <div class="wf-summary" id="wf-summary">
                 <div class="wf-summary-top">
@@ -433,7 +566,7 @@ cf.090227.xyz:443"></textarea>
                             <h3 class="wf-title">注册 WireGuard 凭证</h3>
                             <span class="wf-state">待执行</span>
                         </div>
-                        <p class="wf-desc">注册 AmneziaWG 设备凭证并写入存储</p>
+                        <p class="wf-desc">通过注册服务注册 AmneziaWG 设备凭证并写入存储。</p>
                         <div class="wf-metric">等待开始</div>
                     </div>
                 </li>
@@ -453,7 +586,7 @@ cf.090227.xyz:443"></textarea>
                             <h3 class="wf-title">注册 MASQUE 凭证</h3>
                             <span class="wf-state">待执行</span>
                         </div>
-                        <p class="wf-desc">注册 MASQUE 设备凭证并写入存储</p>
+                        <p class="wf-desc">继续注册 MASQUE 设备凭证并写入存储。</p>
                         <div class="wf-metric">等待前一步完成</div>
                     </div>
                 </li>
@@ -463,7 +596,7 @@ cf.090227.xyz:443"></textarea>
         <div class="wf-modal-foot">
             <p class="wf-note">
                 <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
-                <span id="wf-foot-note">约需 10–40 秒，完成后保留结果供确认</span>
+                <span id="wf-foot-note">流程约需 10–40 秒，请保持页面打开；完成后窗口会保留结果供你确认。</span>
             </p>
             <button class="btn btn-primary" id="wf-done" type="button" disabled>
                 <svg class="icon" id="wf-done-icon" aria-hidden="true" hidden><use href="#i-check"></use></svg>
@@ -474,7 +607,203 @@ cf.090227.xyz:443"></textarea>
     </div>
 </div>
 
+<!-- 链式代理添加弹窗（仅版本达标后由 app.js 打开） -->
+<div class="modal-backdrop" id="chain-modal-backdrop" hidden>
+    <div class="modal modal-chain" id="chain-modal" role="dialog" aria-modal="true" aria-labelledby="chain-modal-title" tabindex="-1">
+        <button class="modal-close" id="chain-modal-close" type="button" aria-label="关闭弹窗">
+            <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+        <div class="modal-head">
+            <div class="modal-icon is-accent" aria-hidden="true">
+                <svg class="icon"><use href="#i-zap"></use></svg>
+            </div>
+            <div class="modal-head-text">
+                <span class="modal-kicker">Chain Proxy</span>
+                <h2 class="modal-title" id="chain-modal-title">添加代理</h2>
+            </div>
+        </div>
+
+        <div class="mode-tabs" role="tablist" aria-label="添加方式">
+            <button class="mode-tab is-active" id="chain-mode-custom" type="button" role="tab" aria-selected="true" aria-controls="chain-pane-custom">
+                <span class="mode-tab-ico" aria-hidden="true"><svg class="icon"><use href="#i-plug"></use></svg></span>
+                <span class="mode-tab-copy">
+                    <span class="mode-tab-name">自定义代理</span>
+                    <span class="mode-tab-sub">手工填写协议与地址</span>
+                </span>
+            </button>
+            <button class="mode-tab" id="chain-mode-cm" type="button" role="tab" aria-selected="false" aria-controls="chain-pane-cm">
+                <span class="mode-tab-ico" aria-hidden="true"><svg class="icon"><use href="#i-pool"></use></svg></span>
+                <span class="mode-tab-copy">
+                    <span class="mode-tab-name">CM 代理池</span>
+                    <span class="mode-tab-sub">按地区挑选，自动验证</span>
+                </span>
+            </button>
+        </div>
+
+        <!-- ---------- 自定义代理 ---------- -->
+        <div class="chain-pane" id="chain-pane-custom" role="tabpanel" aria-labelledby="chain-mode-custom">
+            <div class="form-body">
+
+                <!-- 01 节点标识 -->
+                <div class="sec">
+                    <div class="sec-head">
+                        <span class="sec-no">01</span>
+                        <span class="sec-name">节点标识</span>
+                        <span class="sec-rule" aria-hidden="true"></span>
+                        <span class="sec-en">Name</span>
+                    </div>
+                    <label class="field" for="chain-name">
+                        <span class="field-label"><span>节点名称</span><em>必填，用于订阅内识别</em></span>
+                        <input class="input" id="chain-name" type="text" autocomplete="off" spellcheck="false" placeholder="例如 我的家宽-1" required aria-required="true">
+                    </label>
+                    <p class="chain-error" id="chain-name-error" hidden></p>
+                </div>
+
+                <!-- 02 代理地址 -->
+                <div class="sec">
+                    <div class="sec-head">
+                        <span class="sec-no">02</span>
+                        <span class="sec-name">代理地址</span>
+                        <span class="sec-rule" aria-hidden="true"></span>
+                        <span class="sec-en">Endpoint</span>
+                    </div>
+
+                    <div class="url-composer">
+                        <label class="uc-proto">
+                            <span class="sr-only">代理协议</span>
+                            <select id="chain-protocol">
+                                <option value="socks5">SOCKS5</option>
+                                <option value="http">HTTP</option>
+                                <option value="https">HTTPS</option>
+                            </select>
+                            <svg class="icon uc-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                        </label>
+                        <span class="uc-sep" aria-hidden="true">://</span>
+                        <div class="uc-addr">
+                            <label class="uc-host">
+                                <span class="sr-only">代理服务器</span>
+                                <input id="chain-host" type="text" autocomplete="off" spellcheck="false" placeholder="IP 或域名（IPv6 直接填写）">
+                            </label>
+                            <span class="uc-colon" aria-hidden="true">:</span>
+                            <label class="uc-port">
+                                <span class="sr-only">代理端口</span>
+                                <input id="chain-port" type="text" inputmode="numeric" autocomplete="off" placeholder="1080">
+                            </label>
+                        </div>
+                    </div>
+
+                    <p class="url-preview" id="chain-url-preview" aria-live="polite">
+                        <span class="url-preview-k">连接串</span>
+                        <code id="chain-preview-code">socks5://&lt;服务器&gt;:&lt;端口&gt;</code>
+                        <span class="url-preview-extra" id="chain-preview-extra"></span>
+                    </p>
+
+                    <p class="hint" id="chain-protocol-hint" hidden>
+                        <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+                        <span>HTTPS 代理：已开启跳过证书验证。</span>
+                    </p>
+                </div>
+
+                <!-- 03 认证（可选） -->
+                <div class="sec">
+                    <div class="auth-box">
+                        <div class="sec-head">
+                            <span class="sec-no">03</span>
+                            <span class="sec-name">认证</span>
+                            <span class="opt-tag">可选</span>
+                            <span class="sec-rule" aria-hidden="true"></span>
+                            <span class="sec-en">Auth</span>
+                        </div>
+                        <div class="grid-2">
+                            <label class="field" for="chain-username">
+                                <span class="field-label"><span>用户名</span></span>
+                                <input class="input" id="chain-username" type="text" autocomplete="off" spellcheck="false" placeholder="无则留空">
+                            </label>
+                            <label class="field" for="chain-password">
+                                <span class="field-label"><span>密码</span></span>
+                                <span class="pass-wrap">
+                                    <input class="input" id="chain-password" type="password" autocomplete="new-password" placeholder="无则留空">
+                                    <button class="eye-btn" id="chain-pass-toggle" type="button" aria-label="显示密码" aria-pressed="false">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>
+                                    </button>
+                                </span>
+                            </label>
+                        </div>
+                        <p class="auth-note">
+                            <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+                            <span>两项需同时填写或同时留空；代理未启用账密认证时留空即可。</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="chain-error" id="chain-form-error" hidden></p>
+
+            <!-- 验证结果条：独占一行，位于操作栏正上方 -->
+            <p class="chain-check-result" id="chain-check-result" hidden></p>
+
+            <!-- 底部操作栏：左「可用性验证」（次要）、右「添加」（主） -->
+            <div class="form-footer">
+                <button class="btn" id="btn-chain-check" type="button">
+                    <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg><span id="btn-chain-check-text">可用性验证</span>
+                </button>
+                <button class="btn btn-primary" id="btn-chain-submit" type="button" disabled>添加</button>
+            </div>
+        </div>
+
+        <!-- ---------- CM 代理池 ---------- -->
+        <div class="chain-pane" id="chain-pane-cm" role="tabpanel" aria-labelledby="chain-mode-cm" hidden>
+            <div class="cm-toolbar">
+                <label class="cm-region" for="chain-cm-region">
+                    <span class="field-label"><span>地区</span></span>
+                    <span class="select-wrap">
+                        <select id="chain-cm-region" disabled>
+                            <option value="">请选择地区</option>
+                        </select>
+                        <svg class="icon uc-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                    </span>
+                </label>
+                <button class="btn" id="btn-chain-cm-load" type="button">
+                    <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg><span>重新加载</span>
+                </button>
+            </div>
+
+            <p class="cm-note">
+                <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+                <span id="chain-cm-summary">选择地区后自动验证该地区的代理；毫秒数仅表示可用，不代表实际速度。</span>
+            </p>
+
+            <div class="cm-subbar">
+                <div class="cm-subbar-left">
+                    <label class="check-inline" for="chain-cm-only-usable">
+                        <input id="chain-cm-only-usable" type="checkbox">
+                        <span>仅显示可用</span>
+                    </label>
+                </div>
+                <span class="cm-count" id="chain-cm-status" hidden></span>
+            </div>
+
+            <div class="cm-empty" id="chain-cm-empty">
+                <span class="cm-empty-ico" aria-hidden="true"><svg class="icon"><use href="#i-pool"></use></svg></span>
+                <p class="cm-empty-title">请先在上方选择地区</p>
+                <p class="cm-empty-desc">选定后会自动验证并列出该地区的代理。</p>
+            </div>
+
+            <div class="cm-list" id="chain-cm-list" hidden></div>
+        </div>
+    </div>
+</div>
+
 <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+<!-- 链式排序：顶部悬浮 HUD（播报目标位次）+ 读屏实时播报区 -->
+<div class="sort-hud" id="sort-hud" role="status" aria-live="polite">
+    <span class="hud-grip" aria-hidden="true"><svg><use href="#i-grip"></use></svg></span>
+    <span class="hud-name" id="hud-name"></span>
+    <span class="hud-pos" id="hud-pos"></span>
+    <span class="hud-hint" id="hud-hint"></span>
+</div>
+<div class="sr-only" id="chain-sr-live" aria-live="assertive" aria-atomic="true"></div>
 
 <script src="/admin/qr.js"></script>
 <script src="/admin/app.js"></script>
