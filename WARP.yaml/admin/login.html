@@ -5,14 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>管理员登录 · WARP.yaml</title>
-<!--
-  说明：本页由未鉴权路由 GET / 返回，而 /admin/*（含 app.css）一律要求鉴权，
-  因此登录页不能 <link> 引用 /admin/app.css —— 未登录时那个请求必然 401。
-  为保证“未登录也能看到正常样式”，本页样式全部内联，设计 token（light / dark）
-  与 admin/app.css 保持同名同值；改配色时请同步这两处。
--->
+
 <script>
-/* 主题在绘制前确定，避免闪烁：缓存优先，首次加载跟随系统并立即写入缓存。 */
+/* 主题在绘制前确定，避免闪烁：缓存优先，首次加载跟随系统并立即写入缓存 */
 (function () {
     "use strict";
 
@@ -37,7 +32,7 @@
         try {
             window.localStorage.setItem(THEME_KEY, theme);
         } catch (e) {
-            /* 隐私模式 / 缓存被禁用：仅本次会话生效 */
+
         }
     }
 
@@ -79,11 +74,10 @@
         applyTheme(current === "dark" ? "light" : "dark", true);
     }
 
-    /* 首屏：立刻写 data-theme（本脚本位于 <style> 之前，不会闪一帧旧主题） */
     applyTheme(resolveInitialTheme(), false);
 
     function initTheme() {
-        // 页面上的切换按钮此时已存在，重新同步一次文案与 aria
+
         applyTheme(resolveInitialTheme(), false);
 
         var buttons = document.querySelectorAll("[data-theme-toggle]");
@@ -91,13 +85,11 @@
             buttons[i].addEventListener("click", toggleTheme);
         }
 
-        // 同源多标签页同步
         window.addEventListener("storage", function (event) {
             if (event.key !== THEME_KEY) return;
             if (isTheme(event.newValue)) applyTheme(event.newValue, false);
         });
 
-        // 只有在没有显式记录时才跟随系统切换
         if (media) {
             var onChange = function (event) {
                 if (readStored()) return;
@@ -107,8 +99,6 @@
             else if (media.addListener) media.addListener(onChange);
         }
     }
-
-    /* ------------------------------ 登录表单 ------------------------------ */
 
     function initLogin() {
         var form = document.getElementById("login-form");
@@ -157,7 +147,7 @@
                 toggle.title = label;
                 try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
                 var len = input.value.length;
-                try { input.setSelectionRange(len, len); } catch (e) { /* 忽略 */ }
+                try { input.setSelectionRange(len, len); } catch (e) {  }
             });
         }
 
@@ -213,33 +203,22 @@
                 });
         });
 
-        // 桌面端初始聚焦输入框；移动端不主动弹起键盘
         if (window.matchMedia && window.matchMedia("(min-width: 961px)").matches) {
-            try { input.focus({ preventScroll: true }); } catch (e) { /* 忽略 */ }
+            try { input.focus({ preventScroll: true }); } catch (e) {  }
         }
     }
 
-    /* ------------------------------ 节点统计 ------------------------------ */
-
-    /* 本页的网络请求字面量只保留登录那一处，统计请求统一走这个别名。 */
     var request = (typeof window.fetch === "function") ? window.fetch.bind(window) : null;
 
-    /** 节点数必须是数字类型（接口给 JSON number），且有限、非负。 */
     function isCount(v) {
         return typeof v === "number" && isFinite(v) && v >= 0;
     }
 
-    /** 仅当目标节点存在时改写其文本（SVG <text> 同样支持 textContent）。 */
     function setText(id, text) {
         var node = document.getElementById(id);
         if (node) node.textContent = text;
     }
 
-    /**
-     * 读取公开统计接口（GET /stats，免鉴权、不读 KV）刷新节点数文本。
-     * 成功且字段合法时改写三类节点计数、订阅输出文本与底部节点总数；
-     * 失败 / 字段非法时什么都不改，保留页面内置默认值（98 / 42 / 28 / 28），不打断登录。
-     */
     function loadNodeStats() {
         if (!request) return;
         request("/stats", {
@@ -262,24 +241,12 @@
             setText("topo-sub-count", total + " 节点 · 1 条链接");
             setText("stage-node-total", String(total));
         }).catch(function () {
-            /* 读取失败：静默保留内置默认值 */
+
         });
     }
 
-    /* ------------------------------ 页脚版本号 ------------------------------ */
-
-    /* 兜底版本号：/version 拿不到合法版本号时统一显示它。
-       这是为向下兼容（旧部署未更新版本号输出路径）准备的兜底策略，
-       与页脚节点里的静态初始文本保持一致。 */
     var DEFAULT_VERSION = "v1.0.0";
 
-    /**
-     * 把三段式版本串（形如 "1.0.20261227160310"）压缩成可展示的短版本号：
-     * 前两段原样保留，第三段（时间戳）只取前 8 位数字，前面加 v。
-     * 例："1.0.20261227160310" -> "v1.0.20261227"。
-     * @param {*} raw 接口返回的 Version 值（期望是字符串）
-     * @returns {string} 合法时返回形如 "v1.0.20261227" 的文本；类型不对 / 格式不符 / 时间戳不足 8 位时返回空串
-     */
     function shortVersion(raw) {
         if (typeof raw !== "string") return "";
         var parts = /^(\d+)\.(\d+)\.(\d+)$/.exec(raw);
@@ -289,31 +256,16 @@
         return "v" + parts[1] + "." + parts[2] + "." + build.slice(0, 8);
     }
 
-    /**
-     * 写入页脚版本号文本节点：只写版本号本身（textContent），空值回落到兜底版本号。
-     * 版本号锚点里现在是「图标 + 版本文本」，所以只能写内层 #foot-version-text，
-     * 写锚点本身会把图标冲掉；若该节点缺失则回落到锚点本身，保证版本号仍然可见。
-     * @param {string} text 已校验的展示文本（短版本号或兜底值）
-     */
     function showVersion(text) {
         var node = document.getElementById("foot-version-text") || document.getElementById("foot-version");
         if (node) node.textContent = text || DEFAULT_VERSION;
     }
 
-    /**
-     * 读取公开版本接口（GET /version）刷新页脚版本号节点。
-     * 只写版本号本身（textContent），不附加任何标签文字；
-     * 拿到合法版本号时显示压缩后的短版本号（如 1.0.20261227160310 -> v1.0.20261227），
-     * 其余一切情况（非 2xx / res.ok 为假 / json 解析失败 / body 为空 /
-     * Version 缺失、null、非字符串、格式非法 / 时间戳不足 8 位 / 网络拒绝 /
-     * 同步抛错）统一显示兜底版本号 v1.0.0，不抛未捕获异常、不影响登录与统计加载。
-     */
     function loadVersion() {
-        /* 先复位为兜底版本号：即使页面静态文本已经是它，也避免未来复用本函数
-           （重试 / 换数据源）时残留上一次的旧值。 */
+
         showVersion(DEFAULT_VERSION);
         if (!request) return;
-        /* 整个请求链包 try：window.fetch 同步抛错时也不能从 boot() 冒出未捕获异常。 */
+
         try {
             request("/version", {
                 method: "GET",
@@ -325,11 +277,11 @@
             }).then(function (body) {
                 showVersion(body ? shortVersion(body.Version) : "");
             }).catch(function () {
-                /* 网络异常：回落到兜底版本号 */
+
                 showVersion(DEFAULT_VERSION);
             });
         } catch (e) {
-            /* 同步抛错：回落到兜底版本号，不影响登录与统计加载 */
+
             showVersion(DEFAULT_VERSION);
         }
     }
@@ -349,9 +301,6 @@
 })();
 </script>
 <style>
-/* ----------------------------------------------------------------------------
- * 1. Design tokens（与 admin/app.css 同名同值）
- * -------------------------------------------------------------------------- */
 
 :root,
 html[data-theme="light"] {
@@ -436,10 +385,6 @@ html[data-theme="dark"] {
     --brand-tile-bg: #f6821f;
     --brand-tile-fg: #ffffff;
 }
-
-/* ----------------------------------------------------------------------------
- * 2. Base
- * -------------------------------------------------------------------------- */
 
 *,
 *::before,
@@ -532,10 +477,6 @@ button {
 .skip-link:focus {
     top: 12px;
 }
-
-/* ----------------------------------------------------------------------------
- * 3. Atoms: brand, links, theme toggle
- * -------------------------------------------------------------------------- */
 
 .brand {
     display: inline-flex;
@@ -642,10 +583,6 @@ html[data-theme="dark"] .theme-toggle .icon-sun {
 html[data-theme="dark"] .theme-toggle .icon-moon {
     display: none;
 }
-
-/* ----------------------------------------------------------------------------
- * 4. Login page
- * -------------------------------------------------------------------------- */
 
 .auth-page {
     position: relative;
@@ -1222,8 +1159,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     line-height: 1.5;
 }
 
-/* 行盒统一钉在 22px：与 .foot-links 里的 .foot-tg（22×22 点击面）同高，
-   左右两簇的盒高与中心线才对得上，细线文字不会显得比按钮矮一截。 */
 .foot-lock {
     display: inline-flex;
     align-items: center;
@@ -1231,20 +1166,11 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     min-height: 22px;
 }
 
-/* 盾牌是线框图标（ink 约占 viewBox 的 88%，含 1.8 描边），14px 时可见高度约 12.3px，
-   与 TG 实心圆、版本号标签的可见 ink 高度大致齐平。 */
 .foot-lock .icon {
     width: 14px;
     height: 14px;
 }
 
-/* 页脚右侧两项：TG 技术交流群图标（左） + 版本号（右，点它直达 GitHub 项目地址）。
-   都按链接语义写样式：默认沿用页脚的弱化色、无下划线；hover / 键盘聚焦时提升到
-   正文色反馈（聚焦外轮廓由全局 :focus-visible 规则统一提供）。
-   TG 图标只有图形没有文字，所以额外给一层淡背景的紧凑点击面，与版本号同高不突兀。
-   页脚两个子项（访问提示 + .foot-links）靠 .auth-panel-foot 的 justify-content:
-   space-between 分列左右，故这里不需要 margin-right: auto；窄屏下列排
-   （flex-direction: column + align-items: flex-start）时 .foot-links 仍横向排列靠左。 */
 .foot-links {
     display: flex;
     align-items: center;
@@ -1278,9 +1204,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     background: var(--surface-2);
 }
 
-/* TG 官方 mark 是铺满 24×24 viewBox 的实心圆：13px 渲染出来 ink 就是 13px。
-   同为实心时视觉重量大于同尺寸线框，所以取 13px（比线框图标略小），
-   22px 点击面里上下留白约 4.5px，鼠标热区不变。 */
 .foot-tg .icon {
     width: 13px;
     height: 13px;
@@ -1297,24 +1220,17 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     text-underline-offset: 3px;
 }
 
-/* 版本号标签是线框图标，ink 只占 viewBox 约 8 成（含描边），
-   15px 时可见高度约 12.2px，与 TG 圆徽标、盾牌齐平。 */
 .foot-version .icon {
     width: 15px;
     height: 15px;
 }
 
-/* 版本号文本：等宽字体 + 等宽数字，避免 /version 回填前后数字宽度抖动 */
 .foot-version-text {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.01em;
     white-space: nowrap;
 }
-
-/* ----------------------------------------------------------------------------
- * 5. Animations
- * -------------------------------------------------------------------------- */
 
 @keyframes spin {
     to {
@@ -1339,10 +1255,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
         stroke-dashoffset: -50;
     }
 }
-
-/* ----------------------------------------------------------------------------
- * 6. Responsive
- * -------------------------------------------------------------------------- */
 
 @media (max-width: 1080px) {
     .auth-page {
@@ -1549,10 +1461,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     }
 }
 
-/* ----------------------------------------------------------------------------
- * 7. Reduced motion
- * -------------------------------------------------------------------------- */
-
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -1563,7 +1471,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     }
 }
 
-/* 用户主题覆盖（同步上游时保留本段）：居中 400px 登录卡片，无品牌舞台/顶栏 */
 :root, html[data-theme="light"] {
     --bg-subtle: #fafbfc;
     --link: #0051c3;
@@ -1586,7 +1493,7 @@ a:hover { color: var(--link-hover); text-decoration: underline; }
 .skip-link:focus { top: 10px; }
 .skip-link:hover { color: var(--link-hover); text-decoration: none; }
 
-.auth-page { display: block; min-height: 100dvh; }
+.auth-page { display: block; min-height: 100dvh; max-width: none; margin: 0; padding: 0; gap: 0; }
 .auth-top { display: contents; }
 .auth-top .brand, .auth-top .top-link { display: none; }
 .theme-toggle {
@@ -1601,8 +1508,9 @@ a:hover { color: var(--link-hover); text-decoration: underline; }
 .theme-label { display: none; }
 
 .auth-main {
-    display: grid; place-items: center; min-height: 100dvh;
-    width: 100%; max-width: none; margin: 0; padding: 20px;
+    display: grid; place-items: center; grid-template-columns: 1fr;
+    min-height: 100dvh; width: 100%; max-width: none; margin: 0; padding: 20px;
+    border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible;
 }
 .brand-stage { display: none; }
 .auth-panel {
@@ -1632,11 +1540,11 @@ a:hover { color: var(--link-hover); text-decoration: underline; }
 .input-shell .field-icon { display: none; }
 .input-shell input:focus { border-color: var(--link); outline: none; box-shadow: 0 0 0 3px rgba(0, 81, 195, .16); }
 html[data-theme="dark"] .input-shell input:focus { box-shadow: 0 0 0 3px rgba(122, 179, 255, .18); }
-.input-action { right: 4px; width: 30px; height: 30px; border-radius: 4px; }
+.input-action { right: 4px; width: 30px; height: 30px; border-radius: 6px; }
 .form-error {
     margin-top: 12px; padding: 9px 12px;
-    border: 1px solid var(--danger); border-radius: 4px;
-    background: var(--danger-soft); color: var(--danger); font-size: 12.5px;
+    border: 1px solid var(--danger); border-radius: 6px;
+    background: var(--danger-soft); color: var(--danger); font-size: 13px;
 }
 .btn-auth {
     width: 100%; height: 40px; margin-top: 16px;
@@ -1659,7 +1567,6 @@ html[data-theme="dark"] .btn-auth:hover:not(:disabled) { background: #f0f0f0; co
 
 <a class="skip-link" href="#login-form">跳到登录表单</a>
 
-<!-- SVG icon sprite（内联，无外链） -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13.2A8.6 8.6 0 1 1 10.8 3.5a7 7 0 0 0 9.7 9.7z"/></symbol>
@@ -1720,13 +1627,13 @@ html[data-theme="dark"] .btn-auth:hover:not(:disabled) { background: #f0f0f0; co
                     <span class="pulse-dot" aria-hidden="true"></span>
                     Cloudflare Workers · Mihomo
                 </div>
-                <h1 id="stage-title">把 WARP 凭证，<br>变成<em>一条随时可用的订阅</em>。</h1>
-                <p class="stage-lede">在 Cloudflare Workers 上完成凭证注册、节点生成与订阅分发。一次初始化，多端导入。</p>
+                <h1 id="stage-title">把 WARP 凭证，<br>变成<em>一条随时可用的订阅</em></h1>
+                <p class="stage-lede">在 Cloudflare Workers 上完成凭证注册、节点生成与订阅分发。一次初始化，多端导入</p>
             </div>
 
             <div class="stage-visual">
                 <svg viewBox="0 0 560 250" role="img" aria-label="WireGuard、MASQUE H2 与 MASQUE H3 三类节点汇聚成一条 mihomo 订阅">
-                    <!-- 左侧三类凭证 -->
+
                     <rect class="topo-node" x="8" y="30" width="156" height="40" rx="20"/>
                     <circle cx="28" cy="50" r="4" fill="var(--accent)"/>
                     <text class="topo-text" x="41" y="54">WireGuard</text>
@@ -1742,7 +1649,6 @@ html[data-theme="dark"] .btn-auth:hover:not(:disabled) { background: #f0f0f0; co
                     <text class="topo-text" x="41" y="190">MASQUE H3</text>
                     <text class="topo-text topo-text--muted" x="148" y="190" text-anchor="end" id="topo-h3-count">28</text>
 
-                    <!-- 汇聚路径 -->
                     <path class="topo-line" d="M164 50 C206 50 214 118 256 118"/>
                     <path class="topo-line" d="M164 118 H256"/>
                     <path class="topo-line" d="M164 186 C206 186 214 118 256 118"/>
@@ -1755,7 +1661,6 @@ html[data-theme="dark"] .btn-auth:hover:not(:disabled) { background: #f0f0f0; co
                     <circle cx="164" cy="118" r="2.6" fill="var(--line-strong)"/>
                     <circle cx="164" cy="186" r="2.6" fill="var(--line-strong)"/>
 
-                    <!-- 中心枢纽 -->
                     <circle class="topo-ring" cx="304" cy="118" r="54"/>
                     <circle class="topo-ring topo-ring--bright" cx="304" cy="118" r="43"/>
 
@@ -1765,7 +1670,6 @@ html[data-theme="dark"] .btn-auth:hover:not(:disabled) { background: #f0f0f0; co
                     <text class="topo-text" x="304" y="194" text-anchor="middle">WARP.yaml</text>
                     <text class="topo-text topo-text--muted" x="304" y="210" text-anchor="middle">mihomo · 3 个策略组</text>
 
-                    <!-- 输出订阅 -->
                     <path class="topo-line topo-line--accent" d="M358 118 H408"/>
                     <path class="topo-flow" d="M358 118 H408"/>
                     <circle cx="358" cy="118" r="3" fill="var(--accent)"/>
@@ -1774,7 +1678,6 @@ html[data-theme="dark"] .btn-auth:hover:not(:disabled) { background: #f0f0f0; co
                     <text class="topo-text topo-text--accent" x="424" y="111">SUBSCRIPTION</text>
                     <text class="topo-text" x="424" y="130" id="topo-sub-count">98 节点 · 1 条链接</text>
 
-                    <!-- 细节点缀 -->
                     <g class="topo-plus">
                         <path d="M192 212h10M197 207v10"/>
                         <path d="M388 30h10M393 25v10"/>
@@ -1805,7 +1708,7 @@ html[data-theme="dark"] .btn-auth:hover:not(:disabled) { background: #f0f0f0; co
                 <a class="brand" href="/" aria-label="WARP.yaml 登录页"><span class="brand-mark" aria-hidden="true">W</span><span class="brand-word">WARP<em>.yaml</em></span></a>
                 <div class="auth-eyebrow">Admin Access</div>
                 <h2 id="login-title">管理员登录</h2>
-                <p class="auth-lede">输入管理员密码，进入订阅控制台。</p>
+                <p class="auth-lede">输入管理员密码，进入订阅控制台</p>
 
                 <form id="login-form" novalidate>
                     <label class="field-label" for="password">密码</label>

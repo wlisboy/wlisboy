@@ -1,26 +1,4 @@
-/* =============================================================================
- * WARP.yaml · 订阅控制台样式（仅面板；登录页样式内联于 admin/login.html）
- *
- * 设计语言：纸感蓝图 × 网络仪表（Warm paper / Ink navy + signal orange）
- * 零外部依赖：无 CDN、无远程字体、无 @import；图标走内联 SVG sprite。
- *
- * 目录
- *   1. Design tokens（light / dark，与 admin/login.html 同名同值）
- *   2. Base
- *   3. Atoms：品牌 / 按钮 / 胶囊 / 主题切换
- *   4. 面板骨架：顶部栏 / 页头 / 概览四卡
- *   5. 面板：订阅分发 / WARP 凭证 / 运行日志
- *   6. 页脚
- *   7. 弹窗：确认弹窗 / 初始化流程弹窗
- *   8. Toast
- *   9. 动画
- *  10. 响应式
- *  11. Reduced motion
- * ========================================================================== */
 
-/* ----------------------------------------------------------------------------
- * 1. Design tokens
- * -------------------------------------------------------------------------- */
 
 :root,
 html[data-theme="light"] {
@@ -75,7 +53,6 @@ html[data-theme="light"] {
     --shadow-md: 0 20px 50px -28px rgba(16, 24, 40, 0.35);
     --shadow-modal: 0 32px 90px -24px rgba(16, 24, 40, 0.42);
 
-    /* 链式管理 v2：浮卡投影（accent 描边 + 柔光）与落位槽底色 */
     --drag-shadow: 0 18px 44px -14px rgba(16, 24, 40, 0.40), 0 0 0 1px var(--accent), 0 0 0 5px var(--accent-soft);
     --slot-bg: var(--accent-softer);
 
@@ -157,7 +134,6 @@ html[data-theme="dark"] {
     --brand-tile-fg: #ffffff;
 }
 
-/* Toast 在两种主题下统一使用深色浮层，语义色保持固定亮度 */
 :root {
     --toast-bg: #1d1f20;
     --toast-ink: #f0f0f0;
@@ -166,10 +142,6 @@ html[data-theme="dark"] {
     --toast-err: #f28b82;
     --toast-info: #a8caff;
 }
-
-/* ----------------------------------------------------------------------------
- * 2. Base
- * -------------------------------------------------------------------------- */
 
 *,
 *::before,
@@ -275,10 +247,6 @@ button {
 .skip-link:focus {
     top: 12px;
 }
-
-/* ----------------------------------------------------------------------------
- * 3. Atoms
- * -------------------------------------------------------------------------- */
 
 .brand {
     display: inline-flex;
@@ -547,10 +515,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     box-shadow: none;
 }
 
-/* ----------------------------------------------------------------------------
- * 4. 面板骨架
- * -------------------------------------------------------------------------- */
-
 .app-frame {
     display: flex;
     flex-direction: column;
@@ -752,8 +716,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     animation: softPulse 1.3s ease-in-out infinite;
 }
 
-/* ------------------------------ 概览四卡 ------------------------------ */
-
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -897,10 +859,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     color: var(--warn-text);
 }
 
-/* ----------------------------------------------------------------------------
- * 5. 面板
- * -------------------------------------------------------------------------- */
-
 .panel {
     display: flex;
     flex-direction: column;
@@ -917,7 +875,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     margin-top: 16px;
 }
 
-/* 首屏主操作：订阅分发 */
 .panel-hero {
     position: relative;
     margin-bottom: 16px;
@@ -1009,8 +966,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     font-size: 12px;
     line-height: 1.45;
 }
-
-/* ------------------------------ 订阅分发 ------------------------------ */
 
 .sub-layout {
     display: flex;
@@ -1126,7 +1081,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     flex: none;
 }
 
-/* 二维码：容器 .sub-qr（白底画布 .sub-qr-box 内由 WarpQR 注入 SVG） */
 .qr-frame {
     display: grid;
     place-items: center;
@@ -1232,16 +1186,12 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     line-height: 1.5;
 }
 
-/* 三个关键操作按钮（重置链接 / 重新初始化 / 添加代理）统一规格：
-   42px 高、最小宽 120px、左右 padding 12px —— 与 .sub-actions .btn 的主操作等高 */
 .danger-zone .btn {
     flex: none;
     min-height: 42px;
     min-width: 120px;
     padding: 0 12px;
 }
-
-/* ------------------------------ WARP 凭证 ------------------------------ */
 
 .cred-list {
     display: grid;
@@ -1397,7 +1347,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     height: 13px;
 }
 
-/* 英文副标：与中文标签同行、视觉更弱化（Public Key / Private Key） */
 .key-label-en {
     color: var(--faint);
     font-family: var(--font-mono);
@@ -1458,7 +1407,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 
 .key-value {
     display: block;
-    /* 密钥始终单行展示：超长时用省略号收尾，不折行也不产生横向滚动条 */
+
     max-width: 100%;
     min-width: 0;
     padding: 9px 10px;
@@ -1512,7 +1461,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     margin-top: 2px;
 }
 
-/* 与 .danger-zone .btn / .chain-head-actions .btn 同一套关键操作按钮规格 */
 .cred-actions .btn {
     flex: none;
     min-height: 42px;
@@ -1520,13 +1468,9 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     padding: 0 12px;
 }
 
-/* 初始化运行中：图标换成 spinner（SVG 元素没有 hidden IDL 属性，靠 aria-busy 走样式隐藏），
-   文案「初始化中…」+ spinner 仍落在 120px 最小宽内，按钮宽度不抖动 */
 .cred-actions .btn[aria-busy="true"] #btn-init-icon {
     display: none;
 }
-
-/* ------------------------------ 运行日志 ------------------------------ */
 
 .panel-logs .panel-head {
     margin-bottom: 14px;
@@ -1671,7 +1615,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     color: #f28b82;
 }
 
-/* 日志为空时（首次加载前 / 清空后无条目）给出友好占位 */
 .log-list:empty::before {
     content: "暂无运行日志";
     display: block;
@@ -1681,10 +1624,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     font-size: 12px;
     text-align: center;
 }
-
-/* ----------------------------------------------------------------------------
- * 6. 页脚
- * -------------------------------------------------------------------------- */
 
 .page-foot {
     display: flex;
@@ -1698,8 +1637,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     line-height: 1.5;
 }
 
-/* 行盒统一钉在 22px：与 .foot-links 里的 .foot-tg（22×22 点击面）同高，
-   左侧品牌信息与右侧图标簇的盒高、中心线才对得上。 */
 .foot-brand {
     display: inline-flex;
     align-items: center;
@@ -1716,10 +1653,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     min-height: 22px;
 }
 
-/* 页脚右侧两项：TG 技术交流群图标（左） + 版本号（右，点它直达 GitHub 项目地址）。
-   都按链接语义写样式：默认沿用页脚的弱化色、无下划线；hover / 键盘聚焦时给出
-   正文色反馈（聚焦外轮廓由全局 :focus-visible 规则统一提供）。
-   TG 图标只有图形没有文字，所以额外给一层淡背景的紧凑点击面，与版本号同高不突兀。 */
 .foot-tg,
 .foot-version {
     display: inline-flex;
@@ -1745,8 +1678,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     background: var(--surface-2);
 }
 
-/* TG 官方 mark 是铺满 24×24 viewBox 的实心圆：13px 渲染出来 ink 就是 13px。
-   实心图形视觉重量大于同尺寸线框，故取 13px（比线框图标略小），22px 点击面不变。 */
 .foot-tg .icon {
     width: 13px;
     height: 13px;
@@ -1763,24 +1694,17 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     text-underline-offset: 3px;
 }
 
-/* 版本号标签是线框图标，ink 只占 viewBox 约 8 成（含描边），
-   15px 时可见高度约 12.2px，与 TG 圆徽标齐平。 */
 .foot-version .icon {
     width: 15px;
     height: 15px;
 }
 
-/* 版本号文本：等宽字体 + 等宽数字，避免 /version 回填前后数字宽度抖动 */
 .foot-version-text {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.01em;
     white-space: nowrap;
 }
-
-/* ----------------------------------------------------------------------------
- * 7. 弹窗
- * -------------------------------------------------------------------------- */
 
 .modal-backdrop {
     position: fixed;
@@ -1822,7 +1746,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     transform: none;
 }
 
-/* 弹窗容器本身只承接初始焦点，不需要可见描边 */
 .modal:focus,
 .modal:focus-visible {
     outline: none;
@@ -1985,10 +1908,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     color: var(--accent);
 }
 
-/* ------------------------------ 条款同意区 ------------------------------ */
-/* 只在需要用户同意 Cloudflare WARP 条款的确认弹窗里出现（初始化注册），
-   其它确认弹窗由 JS 把 #modal-consent 置为 hidden，样式上不再占位 */
-
 .consent-box {
     padding: 12px 14px;
     margin-bottom: 18px;
@@ -1997,7 +1916,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     background: var(--accent-softer);
 }
 
-/* hidden 属性优先于块级布局：避免任何 display 声明把它顶出来 */
 .consent-box[hidden] {
     display: none;
 }
@@ -2029,7 +1947,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     overflow-wrap: anywhere;
 }
 
-/* 小圆点用伪元素画，避免依赖符号字形在窄屏下换行错位 */
 .consent-points li::before {
     content: "";
     position: absolute;
@@ -2126,7 +2043,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     opacity: 0.5;
 }
 
-/* 已勾选：整行高亮，明确表达「同意已生效」（:has 不支持时仅少一层高亮，不影响功能） */
 .consent-check:has(.consent-checkbox:checked) {
     border-color: var(--accent);
     background: var(--accent-soft);
@@ -2137,7 +2053,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     overflow-wrap: anywhere;
 }
 
-/* 未勾选同意时的确认按钮是「待同意」而非「执行中」，不沿用 .btn:disabled 的进行中光标 */
 .modal.is-consent-gated .modal-actions .btn-primary:disabled {
     cursor: not-allowed;
 }
@@ -2156,9 +2071,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     border-radius: 11px;
     font-size: 13.5px;
 }
-
-/* ------------------------------ 初始化流程弹窗 ------------------------------ */
-/* 只在执行期间出现；运行中不可关闭（无 X、Esc / 遮罩无效） */
 
 .modal-backdrop--wf {
     z-index: 230;
@@ -2579,10 +2491,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     height: 14px;
 }
 
-/* ----------------------------------------------------------------------------
- * 8. Toast
- * -------------------------------------------------------------------------- */
-
 .toast-region {
     position: fixed;
     right: 20px;
@@ -2635,7 +2543,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     color: var(--toast-info);
 }
 
-/* 可撤销 Toast 的操作按钮（「撤销」）：深色胶囊内的 pill 按钮 + i-undo 图标 */
 .toast-action {
     display: inline-flex;
     align-items: center;
@@ -2666,10 +2573,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     margin-top: 0;
     color: inherit;
 }
-
-/* ----------------------------------------------------------------------------
- * 9. 动画
- * -------------------------------------------------------------------------- */
 
 @keyframes spin {
     to {
@@ -2710,10 +2613,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
         transform: translateY(6px) scale(0.98);
     }
 }
-
-/* ----------------------------------------------------------------------------
- * 10. 响应式
- * -------------------------------------------------------------------------- */
 
 @media (max-width: 1240px) {
     .topbar-inner {
@@ -3034,7 +2933,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
         max-width: 100%;
     }
 
-    /* 弹窗在窄屏变为底部抽屉 */
     .modal-backdrop {
         align-items: flex-end;
         padding: 0;
@@ -3108,7 +3006,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
         font-size: 13px;
     }
 
-    /* 窄屏：同意区收紧留白，官方链接各占一行，避免文字被挤压溢出 */
     .consent-box {
         padding: 11px 12px;
         margin-bottom: 14px;
@@ -3203,16 +3100,11 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
         display: none;
     }
 
-    /* 极窄屏收一点英文副标，避免标签行与操作按钮互相挤压 */
     .key-label-en {
         font-size: 9px;
         letter-spacing: 0;
     }
 }
-
-/* ----------------------------------------------------------------------------
- * 11. Reduced motion
- * -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
     html {
@@ -3228,14 +3120,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     }
 }
 
-/* ----------------------------------------------------------------------------
- * 12. 链式管理（面板列表 + 添加弹窗）
- *     视觉基线：.workbuddy/design/chain-redesign.html
- *     仅使用既有 design tokens，不新增硬编码色值
- * -------------------------------------------------------------------------- */
-
-/* ---------- 12.1 面板列表 ---------- */
-
 .chain-head-actions {
     display: flex;
     align-items: center;
@@ -3244,8 +3128,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     flex-wrap: wrap;
 }
 
-/* 与 .danger-zone .btn / .cred-actions .btn 同一套关键操作按钮规格；
-   同组的「全部测试」也走这条规则，两个按钮等宽同高 */
 .chain-head-actions .btn {
     min-height: 42px;
     min-width: 120px;
@@ -3283,13 +3165,10 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     height: 14px;
 }
 
-/* 排序提示两套文案：桌面「按住拖动 / 键盘按空格」，≤660px 换成「长按 0.4 秒」 */
 .tip-touch {
     display: none;
 }
 
-/* 宽屏两列（与 WARP 凭证 .cred-list 同一套断点：>860 两列，≤860 单列）；
-   position: relative 让卡片 offsetParent 指向列表自身：落点计算走布局坐标，不受 FLIP transform 影响 */
 .chain-list {
     position: relative;
     display: grid;
@@ -3298,7 +3177,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     align-items: stretch;
 }
 
-/* 空态：图标 + 标题 + 描述 */
 .chain-empty {
     display: flex;
     flex-direction: column;
@@ -3342,7 +3220,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     line-height: 1.6;
 }
 
-/* 节点卡片 v2：拖拽手柄 + 协议铭牌 + 正文（名称 / 来源 / 账密 / 落地 IP）+ 状态与操作 */
 .chain-card {
     position: relative;
     display: flex;
@@ -3377,7 +3254,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     cursor: grabbing;
 }
 
-/* 已删除待撤回的卡片：灰显、虚线边框、不可拖拽 / 不可测试 / 不可复制，仅保留撤回图标按钮 */
 .chain-card.is-removed {
     border-style: dashed;
     border-color: var(--line-strong);
@@ -3417,7 +3293,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     opacity: 0.62;
 }
 
-/* 拖拽手柄（桌面 20×36；≤660px 放大到 30×44 满足触控目标） */
 .chain-drag {
     display: inline-flex;
     align-items: center;
@@ -3444,7 +3319,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     background: var(--surface-3);
 }
 
-/* 按压态：长按 420ms 提起来之前的进度反馈（进度线 + 气泡） */
 .chain-card.is-pressing {
     transform: scale(0.985);
     border-color: var(--accent);
@@ -3499,7 +3373,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     to { opacity: 1; transform: translate(-50%, 0); }
 }
 
-/* 浮卡：拖动中跟随指针 / 手指的卡片克隆 */
 .drag-ghost {
     position: fixed;
     left: 0;
@@ -3536,7 +3409,6 @@ body.is-sorting {
     user-select: none;
 }
 
-/* 落位槽：插入列表网格的占位 cell，其余卡片即时让位 */
 .drop-slot {
     display: flex;
     align-items: center;
@@ -3607,7 +3479,6 @@ body.is-sorting {
     to { opacity: 1; transform: scale(1); }
 }
 
-/* 落点卡片：移动完成后的脉冲提示 */
 .chain-card.is-just-moved {
     animation: chainJustMoved 1s ease both;
 }
@@ -3617,7 +3488,6 @@ body.is-sorting {
     100% { border-color: var(--line); box-shadow: 0 0 0 0 transparent; }
 }
 
-/* 排序 HUD：顶部居中胶囊，播报被拖节点与目标位次 */
 .sort-hud {
     position: fixed;
     left: 50%;
@@ -3731,7 +3601,6 @@ body.is-sorting {
     letter-spacing: 0.04em;
 }
 
-/* 基础宽度 180px：两列时 ≥1200 视口短状态仍可单行；两侧操作组由 .chain-side 的 margin-left:auto 贴右 */
 .chain-card-body {
     display: flex;
     flex: 1 1 180px;
@@ -3764,7 +3633,6 @@ body.is-sorting {
     min-width: 0;
 }
 
-/* 落地 IP 胶囊：点击复制（数据来自 /api/check 的 ip，而非入口连接串） */
 .ip-pill {
     display: inline-flex;
     align-items: center;
@@ -3846,7 +3714,6 @@ body.is-sorting {
     color: var(--ok-text);
 }
 
-/* 落地地区：[countryCode] 城市 */
 .ip-geo {
     display: inline-flex;
     align-items: center;
@@ -3880,7 +3747,6 @@ body.is-sorting {
     text-overflow: ellipsis;
 }
 
-/* 无落地 IP 时的占位（未测试 / 测试中 / 不可用） */
 .ip-empty {
     display: inline-flex;
     align-items: center;
@@ -3906,7 +3772,6 @@ body.is-sorting {
     animation: spin 0.7s linear infinite;
 }
 
-/* 来源 / 认证标签（带 SVG 图标） */
 .tag-src {
     display: inline-flex;
     align-items: center;
@@ -3939,7 +3804,6 @@ body.is-sorting {
     color: var(--info-text);
 }
 
-/* 账密认证：仅钥匙图标的小方块，title / aria-label 补足语义，避免撑高标签行 */
 .tag-src.is-auth {
     padding: 0 5px;
     color: var(--muted);
@@ -3951,7 +3815,6 @@ body.is-sorting {
     color: var(--warn);
 }
 
-/* 状态气泡 + 测试 / 删除：整组靠右对齐（单行贴右，换行后整组推到最右） */
 .chain-side {
     display: flex;
     flex: 0 1 auto;
@@ -3978,7 +3841,6 @@ body.is-sorting {
     white-space: nowrap;
 }
 
-/* 列表说明条：毫秒语义（探测耗时 ≠ 实际速度）+ 落地 IP 来源 */
 .chain-note {
     display: flex;
     align-items: flex-start;
@@ -4001,13 +3863,12 @@ body.is-sorting {
 }
 
 .chain-side .mini-btn {
-    /* 统一等宽：测试 / 删除 / 确定 / 撤回 都是「一个图标 + 两个字」，宽度一致不跳动 */
+
     height: 28px;
     min-width: 58px;
     padding: 0 8px;
 }
 
-/* 删除按钮默认红色描边，悬停加深为 --danger-soft 底色 */
 .mini-btn.is-danger {
     border-color: var(--danger-line);
     background: transparent;
@@ -4020,7 +3881,6 @@ body.is-sorting {
     color: var(--danger-text);
 }
 
-/* 行内二次确认：「删除」就地变「确定」（红色实心），再点才真正删除 */
 .mini-btn.is-confirm {
     border-color: transparent;
     background: var(--danger);
@@ -4035,7 +3895,6 @@ body.is-sorting {
     filter: brightness(1.08);
 }
 
-/* 已删除灰卡上的「撤回」图标按钮 */
 .mini-btn.is-undo {
     border-color: var(--accent-soft);
     background: var(--accent-softer);
@@ -4048,14 +3907,10 @@ body.is-sorting {
     color: var(--accent);
 }
 
-
-/* ---------- 12.2 添加弹窗骨架 ---------- */
-
 .modal.modal-chain {
     width: min(640px, 100%);
 }
 
-/* 添加方式页签 v2：双列 grid + 图标底块 + 主副标题 */
 .mode-tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -4159,8 +4014,6 @@ body.is-sorting {
     min-width: 0;
 }
 
-/* ---------- 12.3 自定义代理：三段式表单 ---------- */
-
 .form-body {
     display: flex;
     flex-direction: column;
@@ -4257,7 +4110,6 @@ body.is-sorting {
     font-weight: 500;
 }
 
-/* 输入框微凹陷（--bg）＋ 聚焦 accent 描边与 3px 光环 */
 .input {
     width: 100%;
     height: 42px;
@@ -4282,7 +4134,6 @@ body.is-sorting {
     box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-/* 地址拼接条：[协议 ▾] :// [服务器] : [端口] */
 .url-composer {
     display: flex;
     align-items: center;
@@ -4411,7 +4262,6 @@ body.is-sorting {
     text-align: left;
 }
 
-/* 实时解析预览：只播报「协议 + host:port」，不含账密 */
 .url-preview {
     display: flex;
     align-items: center;
@@ -4456,7 +4306,6 @@ body.is-sorting {
     color: var(--warn-text);
 }
 
-/* 提示行（HTTPS 跳过证书验证等） */
 .hint {
     display: flex;
     align-items: flex-start;
@@ -4474,7 +4323,6 @@ body.is-sorting {
     color: var(--faint);
 }
 
-/* 认证（可选）分组块 */
 .auth-box {
     display: flex;
     flex-direction: column;
@@ -4544,7 +4392,6 @@ body.is-sorting {
     color: var(--faint);
 }
 
-/* 表单级错误 */
 .chain-error {
     margin: 0;
     color: var(--danger-text);
@@ -4553,12 +4400,10 @@ body.is-sorting {
     line-height: 1.5;
 }
 
-/* 三段落表单之后的整表单错误（与 form-body 之间留出行距） */
 .form-body + .chain-error {
     margin-top: 12px;
 }
 
-/* 验证结果条：独占一行，位于操作栏正上方 */
 .chain-check-result {
     display: flex;
     align-items: flex-start;
@@ -4595,7 +4440,6 @@ body.is-sorting {
     background: var(--danger-soft);
 }
 
-/* 底部操作栏：上边框分隔，左次要 / 右主 */
 .form-footer {
     display: flex;
     align-items: center;
@@ -4610,8 +4454,6 @@ body.is-sorting {
 .form-footer .btn-primary {
     min-width: 96px;
 }
-
-/* ---------- 12.4 CM 代理池 ---------- */
 
 .cm-toolbar {
     display: flex;
@@ -4732,7 +4574,6 @@ body.is-sorting {
     white-space: nowrap;
 }
 
-/* 未选地区时的引导空态（带图标底块） */
 .cm-empty {
     display: flex;
     flex-direction: column;
@@ -4816,7 +4657,6 @@ body.is-sorting {
     opacity: 0.82;
 }
 
-/* 双字母国家码徽标（取不到代码时降级保留原 emoji，见 .is-emoji） */
 .cm-flag {
     display: grid;
     place-items: center;
@@ -4877,7 +4717,6 @@ body.is-sorting {
     letter-spacing: 0.04em;
 }
 
-/* 条目第二行：落地 IP 胶囊 / 三态占位（不再展示代理地址） */
 .cm-ip-row {
     display: flex;
     align-items: center;
@@ -4910,7 +4749,6 @@ body.is-sorting {
     height: 13px;
 }
 
-/* 已添加完成态：ok 底色 + 勾选图标，禁用点击 */
 .cm-add.is-added {
     border-color: transparent;
     background: var(--ok-soft);
@@ -4920,7 +4758,6 @@ body.is-sorting {
     box-shadow: none;
 }
 
-/* 加载骨架屏（加载中渲染 3 条，aria-hidden） */
 .cm-skel {
     display: flex;
     align-items: center;
@@ -4979,7 +4816,6 @@ body.is-sorting {
     100% { background-position: 0 0; }
 }
 
-/* CM 列表内的空态 / 提示文案（无可见条目时由脚本插入） */
 .cm-list-hint {
     margin: 0;
     padding: 18px 12px;
@@ -4990,7 +4826,6 @@ body.is-sorting {
     text-align: center;
 }
 
-/* 视觉隐藏（仅给协议 / 服务器 / 端口补语义 label） */
 .sr-only {
     position: absolute;
     width: 1px;
@@ -5003,25 +4838,18 @@ body.is-sorting {
     white-space: nowrap;
 }
 
-/* ---------- 12.5 响应式 ---------- */
-
-/* 与 WARP 凭证 .cred-list 同断点：≤860 链式列表回到单列（必须写在第 12 节 .chain-list 之后） */
 @media (max-width: 860px) {
     .chain-list {
         grid-template-columns: minmax(0, 1fr);
     }
 }
 
-/* 移动端布局（对应设计稿容器查询 660px）：卡片按钮放大到 36px 触控目标、手柄 30×44、
-   状态组整组贴右；弹窗页签与表单同步收窄 */
 @media (max-width: 660px) {
     #chain-panel {
         padding: 16px;
         border-radius: 16px;
     }
 
-    /* 头部换行只作用于链式管理面板：按钮组独占一行，副标题不再被压缩；
-       其它面板的 .panel-head 不受影响 */
     #chain-panel .panel-head {
         flex-wrap: wrap;
         margin-bottom: 12px;
@@ -5126,7 +4954,6 @@ body.is-sorting {
         display: none;
     }
 
-    /* 窄屏：状态与操作整组独占一行并贴右对齐 */
     .chain-side {
         flex-basis: 100%;
         justify-content: flex-end;
@@ -5153,7 +4980,6 @@ body.is-sorting {
         font-size: 11px;
     }
 
-    /* 弹窗（保留全局底部抽屉的圆角与安全区留白，仅收窄内边距） */
     .modal.modal-chain {
         padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
     }
@@ -5204,7 +5030,6 @@ body.is-sorting {
         grid-template-columns: 1fr;
     }
 
-    /* 窄屏地址条：协议独占一行并拉满宽度，host : port 整体换行，:// 装饰隐藏 */
     .url-composer {
         flex-wrap: wrap;
         row-gap: 8px;
@@ -5269,7 +5094,6 @@ body.is-sorting {
     }
 }
 
-/* 极窄屏（≤380px）：页签只留主标题，HUD 节点名收窄 */
 @media (max-width: 380px) {
     .mode-tab-sub {
         display: none;
@@ -5283,12 +5107,6 @@ body.is-sorting {
         max-width: 110px;
     }
 }
-
-/* ============================================================================
- * 用户主题覆盖（同步上游时保留本段；其余样式跟随上游）
- * 配色与布局均按用户旧版：960px 内容宽、白/灰底、CF 橙品牌色、蓝色链接、
- * 黑白主按钮、36px/6px 圆角按钮、12px 面板、无纸感网格/光晕、无概览四卡。
- * ========================================================================== */
 
 :root, html[data-theme="light"] {
     --bg-subtle: #fafbfc;
@@ -5321,7 +5139,6 @@ a:hover { color: var(--link-hover); text-decoration: underline; }
 .skip-link:focus { top: 10px; }
 .skip-link:hover { color: var(--link-hover); text-decoration: none; }
 
-/* 顶栏：56px 实底，图标按钮 */
 .topbar { position: static; background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .topbar-inner {
     max-width: 960px; min-height: 56px; height: 56px;
@@ -5353,7 +5170,7 @@ a:hover { color: var(--link-hover); text-decoration: underline; }
 .theme-toggle .icon { width: 20px; height: 20px; }
 .theme-label { display: none; }
 #btn-logout {
-    min-height: 36px; height: 36px; padding: 0 16px;
+    min-height: 36px; height: 36px; padding: 0 12px;
     border: 1px solid var(--line); border-radius: 6px;
     background: var(--surface); color: var(--ink-2); font-size: 14px; font-weight: 550;
 }
@@ -5365,11 +5182,11 @@ a:hover { color: var(--link-hover); text-decoration: underline; }
 }
 #btn-refresh:hover { background: var(--surface-2); color: var(--ink); }
 
-/* 按钮：36px 高、6px 圆角 */
 .btn {
     min-height: 36px; height: 36px; padding: 0 16px; gap: 6px;
     border-radius: 6px; font-size: 14px; font-weight: 550;
 }
+.btn .icon, .mini-btn .icon { display: none; }
 .btn:hover:not(:disabled) { border-color: var(--line); background: var(--surface-2); color: var(--ink); }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 .btn-primary, .btn-dark { background: #1d1f20; border-color: #1d1f20; color: #ffffff; font-weight: 600; box-shadow: none; }
@@ -5387,13 +5204,12 @@ html[data-theme="dark"] .btn-dark:hover:not(:disabled) {
 .btn-danger:hover:not(:disabled) { border-color: var(--line-strong); background: var(--danger-soft); color: var(--danger); }
 .btn-danger-solid { background: var(--danger); border-color: var(--danger); color: #fff; box-shadow: none; }
 .mini-btn {
-    height: 36px; padding: 0 16px; gap: 4px; border-radius: 4px;
-    color: var(--link); font-size: 14px; font-weight: 400;
+    height: 32px; padding: 0 12px; gap: 4px; border-radius: 6px;
+    color: var(--link); font-size: 13px; font-weight: 400;
 }
 .mini-btn:hover:not(:disabled) { background: var(--info-soft); color: var(--link); }
 .mini-btn .icon { width: 13px; height: 13px; }
 
-/* 内容区与页头：一行标题 + 状态胶囊 + 操作 */
 .frame-content { max-width: 960px; margin: 0 auto; padding: 32px 24px 48px; }
 main { display: grid; gap: 16px; }
 .page-head { padding: 0; }
@@ -5405,7 +5221,6 @@ main { display: grid; gap: 16px; }
 .stats-grid { display: none; }
 .page-foot { display: none; }
 
-/* 面板：12px 圆角，标题区 24px 内边距，无图标块 */
 .panel {
     padding: 0; border-radius: 12px;
     box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 32px -16px rgba(16, 24, 40, .12);
@@ -5416,12 +5231,11 @@ main { display: grid; gap: 16px; }
 .panel-head { align-items: center; margin: 0; padding: 24px 24px 0; }
 .panel-icon { display: none; }
 .panel-title { gap: 10px; }
-.panel-title h2 { font-size: 15px; font-weight: 650; letter-spacing: 0; }
-.panel-title p { margin: 4px 0 0; color: var(--faint); font-size: 13px; }
+.panel-title h2 { font-size: 16px; font-weight: 650; letter-spacing: 0; }
+.panel-title p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
 #sub-badge, #cred-badge { display: none; }
 
-/* 订阅：纵向布局，二维码在下方横排 */
-.sub-layout { flex-direction: column; gap: 16px; padding: 16px 24px 24px; }
+.sub-layout { flex-direction: column; align-items: stretch; gap: 16px; padding: 16px 24px 24px; }
 .url-label { display: none; }
 .url-box { gap: 8px; padding: 0; border: 0; border-radius: 0; background: none; }
 .url-box:focus-within { border-color: transparent; background: none; box-shadow: none; }
@@ -5435,23 +5249,22 @@ main { display: grid; gap: 16px; }
 .sub-actions .btn { flex: none; min-height: 36px; height: 36px; }
 .sub-hint { color: var(--muted); font-size: 12.5px; }
 .sub-hint .icon { width: 14px; height: 14px; margin-top: 2px; }
-.qr-col { flex-direction: row; align-items: center; gap: 14px; }
+.qr-col { flex-direction: row; align-items: center; align-self: flex-start; gap: 14px; }
 .qr-frame, .sub-qr {
     width: 147px; height: 147px; padding: 10px;
-    border: 1px solid var(--line); border-radius: 8px; background: #fff; box-shadow: none;
+    border: 1px solid var(--line); border-radius: 6px; background: #fff; box-shadow: none;
 }
 .qr-frame.is-empty { border-style: solid; background: #fff; }
 .sub-qr-box { width: 125px; height: 125px; margin: 0 auto; }
 .qr-placeholder { font-size: 12.5px; }
 .qr-placeholder .icon { width: 28px; height: 28px; }
-.qr-caption { color: var(--faint); font-size: 13px; }
+.qr-caption { color: var(--muted); font-size: 13px; }
 .qr-caption .icon { display: none; }
 .danger-zone { margin: 0; padding: 16px 24px; border-top: 1px solid var(--line); }
-.danger-copy strong { margin: 0; color: var(--ink); font-size: 13.5px; font-weight: 600; }
-.danger-copy span { color: var(--faint); font-size: 12.5px; }
+.danger-copy strong { margin: 0; color: var(--ink); font-size: 14px; font-weight: 600; }
+.danger-copy span { color: var(--muted); font-size: 13px; }
 .danger-zone .btn { min-height: 36px; height: 36px; min-width: 0; padding: 0 16px; }
 
-/* 凭证：无边框面板 + 两张独立卡片 */
 section[aria-label="WARP 凭证"] { border: 0; background: none; box-shadow: none; }
 section[aria-label="WARP 凭证"] .panel-head { padding: 0 0 12px; }
 section[aria-label="WARP 凭证"] .panel-title p { display: none; }
@@ -5466,13 +5279,13 @@ section[aria-label="WARP 凭证"] .panel-title p { display: none; }
 .cred-sub { color: var(--muted); font-size: 12.5px; }
 .cred-empty { display: none; }
 .cred-meta { gap: 12px; margin: 14px 0; padding: 0; border: 0; }
-.meta-label { color: var(--muted); font-size: 12px; }
+.meta-label { color: var(--muted); font-size: 12.5px; }
 .meta-value { font-size: 12.5px; word-break: break-all; }
 .key-group { margin-top: 12px; }
 .key-label { font-size: 12.5px; font-weight: 600; }
 .key-label .icon { width: 13px; height: 13px; color: var(--muted); }
 .key-value {
-    margin-top: 4px; padding: 8px 10px; border-radius: 4px;
+    margin-top: 4px; padding: 8px 10px; border-radius: 6px;
     background: var(--bg-subtle); color: var(--ink);
     font-size: 11.5px; line-height: 1.6; word-break: break-all;
     white-space: pre-wrap; max-height: 76px; overflow: auto;
@@ -5480,28 +5293,36 @@ section[aria-label="WARP 凭证"] .panel-title p { display: none; }
 .cred-actions { margin: 0; padding: 12px 0 0; border-top: 0; }
 .cred-action-note { color: var(--muted); font-size: 12.5px; }
 
-/* 链式管理：同面板规格，列表单列 */
 .chain-head-actions .btn { min-height: 36px; height: 36px; min-width: 0; padding: 0 16px; }
 .chain-meta { margin: 0; padding: 16px 24px 0; }
-.chain-meta .chain-summary { color: var(--muted); font-size: 12.5px; }
-.chain-list { grid-template-columns: 1fr; gap: 8px; padding: 12px 24px 0; }
-.chain-empty { margin: 12px 24px 0; padding: 24px 18px; border-radius: 6px; background: var(--bg-subtle); }
+.chain-meta .chain-summary { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.chain-list { grid-template-columns: 1fr; gap: 14px; padding: 16px 24px 0; }
+.chain-empty { margin: 16px 24px 0; padding: 28px 18px; border-radius: 6px; background: var(--bg-subtle); }
 .empty-ico { width: 34px; height: 34px; border-radius: 6px; background: var(--surface-2); }
-.chain-card { padding: 10px 12px; border-radius: 6px; background: var(--bg-subtle); }
+.chain-card { padding: 16px; gap: 12px; border-radius: 6px; background: var(--bg-subtle); }
+.chain-card-body { gap: 8px; }
+.chain-card-meta { gap: 8px; flex-wrap: wrap; }
+.chain-side { gap: 8px; }
 .chain-card:hover { background: var(--surface); }
 .chain-card.is-removed { background: var(--surface-2); }
 .drop-slot { border-radius: 6px; }
-.chain-note { margin: 0; padding: 12px 24px 24px; color: var(--muted); font-size: 12.5px; }
+.chain-note {
+    margin: -6px 4px 0; padding: 0; border: 0; background: none;
+    color: var(--muted); font-size: 12.5px; line-height: 1.65;
+}
+.chain-list { padding-bottom: 24px; }
+.chain-empty { margin-bottom: 24px; }
+.chain-list:empty { padding-bottom: 0; }
+#chain-panel[hidden] + .chain-note { display: none; }
 
-/* 日志：无边框面板 + 终端 */
 .panel-logs { border: 0; background: none; box-shadow: none; }
 .panel-logs .panel-head { padding: 8px 0 12px; }
 .panel-logs .panel-title p { display: none; }
-.log-head-meta { color: var(--faint); font-size: 13px; font-weight: 500; }
+.log-head-meta { color: var(--muted); font-size: 13px; font-weight: 500; }
 .log-actions { gap: 4px; }
 .log-actions .btn {
     border: 0; background: none; color: var(--muted);
-    height: 36px; padding: 0 10px; font-size: 14px; font-weight: 400;
+    height: 36px; padding: 0 12px; font-size: 14px; font-weight: 400;
 }
 .log-actions .btn:hover:not(:disabled) { background: var(--surface-2); color: var(--ink); }
 .log-actions .btn .icon { display: none; }
@@ -5516,12 +5337,11 @@ html[data-theme="dark"] .log-terminal { border: 1px solid var(--line); }
 .log-row { gap: 10px; padding: 0; align-items: baseline; font-size: 12.5px; line-height: 2; }
 .log-clear {
     position: absolute; right: 10px; bottom: 10px; z-index: 1;
-    height: 28px; padding: 0 8px; border: 0; border-radius: 5px;
-    background: none; color: #f28b82; font-size: 12.5px; font-weight: 500; cursor: pointer;
+    height: 32px; padding: 0 12px; border: 0; border-radius: 6px;
+    background: none; color: #f28b82; font-size: 13px; font-weight: 500; cursor: pointer;
 }
 .log-clear:hover { background: rgba(242, 139, 130, .14); }
 
-/* 弹窗：480px / 12px 圆角 */
 .modal-backdrop { align-items: center; padding: 20px; background: rgba(29, 31, 32, .45); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .modal {
     width: 100%; max-width: 480px; max-height: calc(100vh - 40px);
@@ -5541,7 +5361,6 @@ html[data-theme="dark"] .log-terminal { border: 1px solid var(--line); }
 .impact-title { margin: 0 0 6px; font-size: 12.5px; font-weight: 650; }
 .modal-actions { margin-top: 18px; gap: 8px; }
 
-/* 链式添加弹窗：表单控件统一 6px 圆角 / 蓝色聚焦 */
 .mode-tabs { border-radius: 6px; background: var(--bg-subtle); }
 .mode-tab { border-radius: 4px; min-height: 48px; }
 .mode-tab-ico { border-radius: 6px; }
@@ -5557,7 +5376,6 @@ html[data-theme="dark"] .input:focus, html[data-theme="dark"] .field input:focus
 .cm-item, .cm-country, .proto-tile, .ip-pill { border-radius: 6px; }
 .form-footer .btn { min-height: 36px; height: 36px; }
 
-/* 初始化流程 */
 .progress-track { height: 6px; border-radius: 3px; background: var(--surface-2); }
 .progress-fill { background: var(--link); border-radius: 3px; }
 .wf-summary { border-radius: 6px; }
@@ -5565,7 +5383,6 @@ html[data-theme="dark"] .input:focus, html[data-theme="dark"] .field input:focus
 .wf-title { font-size: 14px; font-weight: 650; }
 .wf-index { display: none; }
 
-/* Toast：右下角墨色小条 */
 .toast-region { left: auto; right: 20px; bottom: 20px; max-width: min(360px, calc(100vw - 40px)); }
 .toast {
     padding: 10px 14px; border-radius: 6px;
@@ -5583,8 +5400,140 @@ html[data-theme="dark"] .input:focus, html[data-theme="dark"] .field input:focus
     .url-box { flex-direction: column; align-items: stretch; }
     .danger-zone, .cred-actions { flex-direction: column; align-items: stretch; }
     .panel-head, .sub-layout, .danger-zone { padding-left: 16px; padding-right: 16px; }
-    .chain-meta, .chain-list, .chain-note { padding-left: 16px; padding-right: 16px; }
+    .chain-meta, .chain-list { padding-left: 16px; padding-right: 16px; }
     .chain-empty { margin-left: 16px; margin-right: 16px; }
     #btn-logout .btn-label { display: inline; }
     .title-actions { margin-left: 0; }
+}
+
+.modal-chain { padding: 24px; }
+.modal-chain .modal-head { margin-bottom: 18px; }
+.modal-chain .modal-icon { display: none; }
+.modal-chain .modal-title { font-size: 16px; font-weight: 650; }
+.mode-tabs {
+    display: flex; gap: 4px; padding: 4px; margin-bottom: 20px;
+    border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2);
+}
+.mode-tab {
+    flex: 1; min-height: 36px; padding: 0 16px; border: 0; border-radius: 4px;
+    background: transparent; color: var(--muted); font-size: 14px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; gap: 0;
+    box-shadow: none;
+}
+.mode-tab:hover { color: var(--ink); background: transparent; }
+.mode-tab.is-active {
+    background: var(--surface); color: var(--ink); font-weight: 600;
+    box-shadow: 0 1px 2px rgba(16,24,40,.08);
+}
+.mode-tab-ico, .mode-tab-sub { display: none; }
+.mode-tab-name { font-size: 14px; }
+.form-body { gap: 16px; }
+.sec { gap: 10px; }
+.sec-head { gap: 8px; }
+.sec-no, .sec-rule, .sec-en { display: none; }
+.sec-name { font-size: 13px; font-weight: 650; color: var(--ink); }
+.opt-tag {
+    padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--surface-2); color: var(--muted); font-size: 12px; font-weight: 500;
+}
+.auth-box {
+    gap: 10px; padding: 0; border: 0; border-radius: 0; background: none;
+}
+.field-label { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.field-label em { color: var(--muted); font-size: 12.5px; font-style: normal; font-weight: 400; }
+.modal-chain .input { height: 36px; border-radius: 6px; background: var(--surface); font-size: 14px; }
+.url-composer { gap: 8px; flex-wrap: nowrap; }
+.uc-proto { width: 118px; }
+.uc-proto select, .uc-host input, .uc-port input {
+    height: 36px; border: 1px solid var(--line-strong); border-radius: 6px;
+    background: var(--surface); color: var(--ink); font-size: 14px; padding: 0 10px;
+}
+.uc-proto select { width: 100%; appearance: none; padding-right: 28px; }
+.uc-sep, .uc-colon { color: var(--muted); font-size: 14px; }
+.url-preview {
+    padding: 8px 10px; border-radius: 6px; background: var(--bg-subtle);
+    color: var(--muted); font-size: 12.5px;
+}
+.url-preview code { color: var(--ink-2); font-family: var(--font-mono); }
+.modal-chain .hint {
+    padding: 0; border: 0; background: none; color: var(--muted); font-size: 12.5px;
+}
+.chain-check-result { border-radius: 6px; font-size: 13px; }
+.form-footer { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.form-footer .btn { height: 36px; min-height: 36px; border-radius: 6px; font-size: 14px; }
+.form-footer .btn-primary { min-width: 0; }
+.cm-toolbar { gap: 10px; }
+.cm-region { height: auto; }
+.select-wrap select {
+    height: 36px; border-radius: 6px; background: var(--surface);
+    font-size: 14px; padding: 0 34px 0 10px;
+}
+.check-inline { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.cm-note { margin-top: 10px; }
+.cm-subbar { margin-top: 14px; }
+.cm-empty { margin-top: 14px; border-color: var(--line); }
+.cm-empty-ico { border-radius: 6px; }
+.cm-note { color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+.cm-list { gap: 10px; }
+.cm-item {
+    padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px;
+    background: var(--bg-subtle); box-shadow: none;
+}
+.cm-title { font-size: 14px; font-weight: 600; color: var(--ink); }
+.cm-add { height: 32px; padding: 0 12px; border-radius: 6px; font-size: 13px; }
+.cm-empty { padding: 28px 18px; border-radius: 6px; background: var(--bg-subtle); }
+
+.topbar-btn { border: 0; background: none; }
+.topbar-btn:hover { background: var(--surface-2); }
+
+.check-inline input, .consent-checkbox, .consent-checkbox:hover { accent-color: var(--ink); }
+.consent-checkbox:focus-visible { outline-color: var(--link); }
+
+.cm-empty {
+    gap: 6px; padding: 24px 18px;
+    border: 1px solid var(--line); border-radius: 6px; background: var(--bg-subtle);
+}
+.cm-empty-ico { display: none; }
+.cm-empty-title { font-size: 14px; font-weight: 600; color: var(--ink); }
+.cm-empty-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+.brand, .brand:hover, .brand:hover .brand-word em { text-decoration: none; }
+.theme-toggle {
+    position: fixed; right: 24px; bottom: 24px; z-index: 50;
+    width: 40px; height: 40px;
+    border: 1px solid var(--line); border-radius: 50%;
+    background: var(--surface); box-shadow: var(--shadow);
+}
+.theme-toggle:hover { background: var(--surface-2); }
+
+.select-wrap select:focus, .uc-proto select:focus, .uc-addr:focus-within {
+    border-color: var(--link); box-shadow: 0 0 0 3px rgba(0, 81, 195, .16);
+}
+html[data-theme="dark"] .select-wrap select:focus,
+html[data-theme="dark"] .uc-proto select:focus,
+html[data-theme="dark"] .uc-addr:focus-within { box-shadow: 0 0 0 3px rgba(122, 179, 255, .18); }
+.chip.is-accent, .status-pill.is-accent { background: var(--info-soft); color: var(--link); }
+.status-pill.is-accent .live-dot { box-shadow: 0 0 0 3px var(--info-soft); }
+.wf-step.is-active .wf-node { border-color: var(--ink); color: var(--ink); }
+.wf-step.is-active .wf-state { color: var(--ink); }
+.impact-box, .consent-box { border-radius: 6px; background: var(--bg-subtle); }
+.consent-check:has(.consent-checkbox:checked) { border-color: var(--ink); }
+.mini-btn.is-undo, .mini-btn.is-undo:hover:not(:disabled) { color: var(--link); }
+.ip-pill:hover { border-color: var(--line-strong); }
+.ip-pill:hover .ip-pill-copy { color: var(--ink); }
+.ip-pill:focus-visible { outline-color: var(--link); }
+.tag-src.is-custom .icon { color: var(--muted); }
+.chain-card:focus-visible { outline-color: var(--link); }
+.chain-card.is-pressing .chain-drag, .drag-ghost .chain-drag { color: var(--ink); }
+.impact-list li.is-accent .icon { color: var(--muted); }
+.toast-region { bottom: 76px; }
+@media (max-width: 640px) {
+    .theme-toggle { right: 16px; bottom: 16px; }
+    .toast-region { right: 16px; bottom: 68px; }
+}
+
+@media (max-width: 640px) {
+    .modal-chain { padding: 20px 16px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .uc-proto { width: 104px; }
 }
