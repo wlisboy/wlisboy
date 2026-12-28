@@ -5542,3 +5542,17 @@ html[data-theme="dark"] .uc-addr:focus-within { box-shadow: 0 0 0 3px rgba(122, 
 .consent-check:has(.consent-checkbox:checked) {
     border-color: var(--ink); background: var(--surface-2); color: var(--ink);
 }
+.uc-addr {
+    height: auto; gap: 8px;
+    border: 0; border-radius: 0; background: none; box-shadow: none;
+}
+.uc-addr:focus-within { border-color: transparent; box-shadow: none; }
+.uc-host { flex: 1; min-width: 0; }
+.uc-host input { width: 100%; }
+.uc-port { width: 84px; padding: 0; }
+.uc-port input { width: 100%; }
+.uc-host input:focus, .uc-port input:focus {
+    border-color: var(--link); outline: none; box-shadow: 0 0 0 3px rgba(0, 81, 195, .16);
+}
+html[data-theme="dark"] .uc-host input:focus,
+html[data-theme="dark"] .uc-port input:focus { box-shadow: 0 0 0 3px rgba(122, 179, 255, .18); }
