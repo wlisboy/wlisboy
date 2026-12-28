@@ -1563,29 +1563,96 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     }
 }
 
-/* 用户主题覆盖（同步上游时保留本段） */
-body { background-image: none; }
-a { color: #0051c3; }
-a:hover { color: #003d99; text-decoration: underline; }
-html[data-theme="dark"] a { color: #7ab3ff; }
-html[data-theme="dark"] a:hover { color: #a8caff; }
-:where(a, button, [tabindex], summary):focus-visible { outline-color: #0051c3; }
-html[data-theme="dark"] :where(a, button, [tabindex], summary):focus-visible { outline-color: #7ab3ff; }
-.brand:hover { color: var(--ink); text-decoration: none; }
-.skip-link:hover { color: var(--bg); text-decoration: none; }
-.brand-mark { border-radius: 8px; }
+/* 用户主题覆盖（同步上游时保留本段）：居中 400px 登录卡片，无品牌舞台/顶栏 */
+:root, html[data-theme="light"] {
+    --bg-subtle: #fafbfc;
+    --link: #0051c3;
+    --link-hover: #003d99;
+}
+html[data-theme="dark"] {
+    --bg-subtle: #161616;
+    --link: #7ab3ff;
+    --link-hover: #a8caff;
+}
+body { background: var(--surface-2); background-image: none; font-size: 14px; line-height: 1.55; }
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; }
+:where(a, button, [tabindex], summary):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.icon { width: 16px; height: 16px; }
+.skip-link {
+    top: -48px; padding: 6px 12px; background: var(--surface); color: var(--link);
+    border: 1px solid var(--line-strong); border-radius: 4px;
+}
+.skip-link:focus { top: 10px; }
+.skip-link:hover { color: var(--link-hover); text-decoration: none; }
+
+.auth-page { display: block; min-height: 100dvh; }
+.auth-top { display: contents; }
+.auth-top .brand, .auth-top .top-link { display: none; }
+.theme-toggle {
+    position: fixed; right: 20px; bottom: 20px; z-index: 10;
+    display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+    border: 1px solid var(--line); border-radius: 50%; background: var(--surface);
+    color: var(--muted); cursor: pointer;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 20px -8px rgba(16, 24, 40, .16);
+}
+.theme-toggle:hover { background: var(--surface-2); color: var(--ink); }
+.theme-toggle .icon { width: 18px; height: 18px; }
+.theme-label { display: none; }
+
+.auth-main {
+    display: grid; place-items: center; min-height: 100dvh;
+    width: 100%; max-width: none; margin: 0; padding: 20px;
+}
+.brand-stage { display: none; }
+.auth-panel {
+    width: 100%; max-width: 400px; padding: 32px;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 32px -12px rgba(16, 24, 40, .12);
+}
+.auth-form-wrap { max-width: none; margin: 0; padding: 0; }
+.auth-panel .brand { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 24px; color: var(--ink); font-size: 14px; font-weight: 650; }
+.auth-panel .brand:hover { color: var(--ink); text-decoration: none; }
+.brand-mark {
+    display: grid; place-items: center; width: 30px; height: 30px;
+    border-radius: 8px; background: var(--accent); color: #fff; box-shadow: none;
+    font-size: 17px; font-weight: 800; font-style: italic; line-height: 1; padding-right: 2px;
+}
 .brand-mark::after { display: none; }
-.brand-word { font-family: var(--font); letter-spacing: 0; }
+.brand-word { font-family: var(--font); font-size: 14px; letter-spacing: 0; }
 .brand-word em { color: var(--muted); font-weight: 500; }
-.brand-stage::before, .brand-stage::after { display: none; }
-.auth-panel { border-radius: 12px; }
+.auth-eyebrow, .auth-lede, .auth-panel-foot { display: none; }
+.auth-form-wrap h2 { margin: 0 0 24px; font-size: 20px; font-weight: 650; letter-spacing: -.01em; }
+.field-label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; }
+.input-shell input {
+    width: 100%; height: 40px; padding: 0 40px 0 12px;
+    border: 1px solid var(--line-strong); border-radius: 6px;
+    background: var(--surface); color: var(--ink); font: inherit;
+}
+.input-shell .field-icon { display: none; }
+.input-shell input:focus { border-color: var(--link); outline: none; box-shadow: 0 0 0 3px rgba(0, 81, 195, .16); }
+html[data-theme="dark"] .input-shell input:focus { box-shadow: 0 0 0 3px rgba(122, 179, 255, .18); }
+.input-action { right: 4px; width: 30px; height: 30px; border-radius: 4px; }
+.form-error {
+    margin-top: 12px; padding: 9px 12px;
+    border: 1px solid var(--danger); border-radius: 4px;
+    background: var(--danger-soft); color: var(--danger); font-size: 12.5px;
+}
 .btn-auth {
-    background: #1d1f20; border-color: #1d1f20; color: #ffffff;
-    border-radius: 6px; box-shadow: none;
+    width: 100%; height: 40px; margin-top: 16px;
+    border: 1px solid #1d1f20; border-radius: 6px;
+    background: #1d1f20; color: #ffffff; box-shadow: none;
+    font-size: 14px; font-weight: 600;
 }
 .btn-auth:hover:not(:disabled) { background: #1d1f20; color: #ffffff; opacity: .88; }
 html[data-theme="dark"] .btn-auth { background: #f0f0f0; border-color: #f0f0f0; color: #111111; }
 html[data-theme="dark"] .btn-auth:hover:not(:disabled) { background: #f0f0f0; color: #111111; opacity: .88; }
+.btn-auth .arrow { display: none; }
+@media (max-width: 640px) {
+    .auth-main { padding: 16px; }
+    .auth-panel { padding: 24px 20px; }
+    .input-shell input { font-size: 16px; }
+}
 </style>
 </head>
 <body>
@@ -1735,16 +1802,17 @@ html[data-theme="dark"] .btn-auth:hover:not(:disabled) { background: #f0f0f0; co
 
         <section class="auth-panel" aria-labelledby="login-title">
             <div class="auth-form-wrap">
+                <a class="brand" href="/" aria-label="WARP.yaml 登录页"><span class="brand-mark" aria-hidden="true">W</span><span class="brand-word">WARP<em>.yaml</em></span></a>
                 <div class="auth-eyebrow">Admin Access</div>
                 <h2 id="login-title">管理员登录</h2>
                 <p class="auth-lede">输入管理员密码，进入订阅控制台。</p>
 
                 <form id="login-form" novalidate>
-                    <label class="field-label" for="password">管理员密码</label>
+                    <label class="field-label" for="password">密码</label>
                     <div class="input-shell" id="password-shell">
                         <svg class="icon field-icon" aria-hidden="true"><use href="#i-lock"></use></svg>
                         <input id="password" name="password" type="password" autocomplete="current-password"
-                               placeholder="请输入管理员密码" required aria-describedby="login-error">
+                               required aria-describedby="login-error">
                         <button class="input-action" id="toggle-password" type="button"
                                 aria-label="显示密码" aria-pressed="false" title="显示密码">
                             <svg class="icon icon-eye" aria-hidden="true"><use href="#i-eye"></use></svg>
@@ -1759,7 +1827,7 @@ html[data-theme="dark"] .btn-auth:hover:not(:disabled) { background: #f0f0f0; co
 
                     <button class="btn-auth" id="login-btn" type="submit">
                         <span class="spinner" aria-hidden="true"></span>
-                        <span id="login-btn-text">登录并进入面板</span>
+                        <span id="login-btn-text">登录</span>
                         <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
                     </button>
                 </form>

@@ -76,9 +76,7 @@
     <header class="topbar">
         <div class="topbar-inner">
             <a class="brand" href="#main-content" aria-label="回到页首">
-                <span class="brand-mark" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M4.5 8.5 8 16l4-7 4 7 3.5-7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
+                <span class="brand-mark" aria-hidden="true">W</span>
                 <span class="brand-word">WARP<em>.yaml</em></span>
             </a>
 
@@ -94,10 +92,7 @@
                     <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
                     <span class="theme-label" data-theme-label>夜间模式</span>
                 </button>
-                <button class="btn topbar-btn" id="btn-refresh" type="button" aria-label="刷新状态" title="刷新状态">
-                    <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
-                    <span class="btn-label">刷新状态</span>
-                </button>
+                
                 <button class="btn topbar-btn" id="btn-logout" type="button" aria-label="退出登录" title="退出登录">
                     <svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg>
                     <span class="btn-label">退出</span>
@@ -112,14 +107,23 @@
             <!-- 页头：状态胶囊与标题同一行组 -->
             <header class="page-head">
                 <div class="title-row">
-                    <p class="eyebrow">WARP.YAML / CONSOLE</p>
+                    <h1>订阅控制台</h1>
                     <span class="status-pill" id="global-status" role="status">
                         <span class="live-dot" aria-hidden="true"></span>
                         <span id="global-status-text">正在读取状态…</span>
                     </span>
+                    <div class="title-actions">
+                        <button class="btn topbar-btn" id="btn-refresh" type="button" aria-label="刷新状态" title="刷新状态">
+                    <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                    <span>刷新</span>
+                </button>
+                        <button class="btn btn-primary" id="btn-init" type="button" disabled aria-busy="false">
+                        <svg class="icon" id="btn-init-icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                        <span class="spinner" id="btn-init-spinner" aria-hidden="true" hidden></span>
+                        <span id="btn-init-text">初始化注册</span>
+                    </button>
+                    </div>
                 </div>
-                <h1>订阅控制台</h1>
-                <p>复制或扫码导入订阅；初始化与凭证管理按需使用。</p>
             </header>
 
             <!-- 概览：四张状态卡片置顶 -->
@@ -193,7 +197,7 @@
                     <div class="panel-title">
                         <span class="panel-icon" aria-hidden="true"><svg class="icon"><use href="#i-link"></use></svg></span>
                         <div>
-                            <h2>订阅分发</h2>
+                            <h2>订阅链接</h2>
                             <p>复制链接或扫码导入 mihomo / Clash Meta 客户端</p>
                         </div>
                     </div>
@@ -253,7 +257,7 @@
             </section>
 
             <!-- WARP 凭证：初始化入口收在此面板底部 -->
-            <section class="panel" aria-label="WARP 凭证">
+            <section class="panel panel--cred" aria-label="WARP 凭证">
                 <div class="panel-head">
                     <div class="panel-title">
                         <span class="panel-icon" aria-hidden="true"><svg class="icon"><use href="#i-key"></use></svg></span>
@@ -360,11 +364,7 @@
                         <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
                         <span id="cred-action-note">正在读取实例状态…</span>
                     </p>
-                    <button class="btn btn-primary" id="btn-init" type="button" disabled aria-busy="false">
-                        <svg class="icon" id="btn-init-icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
-                        <span class="spinner" id="btn-init-spinner" aria-hidden="true" hidden></span>
-                        <span id="btn-init-text">初始化注册</span>
-                    </button>
+                    
                 </div>
             </section>
 
@@ -408,12 +408,12 @@
             </section>
 
             <!-- 运行日志 -->
-            <section class="panel panel-logs" aria-label="运行日志">
+            <section class="panel panel--logs panel-logs" aria-label="运行日志">
                 <div class="panel-head">
                     <div class="panel-title">
                         <span class="panel-icon" aria-hidden="true"><svg class="icon"><use href="#i-terminal"></use></svg></span>
                         <div>
-                            <h2>运行日志</h2>
+                            <h2>运行日志 <span class="log-head-meta">· 最近 300 条 · <span id="log-count">0 条</span></span></h2>
                             <p>保留最近 300 条运行记录</p>
                         </div>
                     </div>
@@ -421,9 +421,7 @@
                         <button class="btn" id="btn-copy-logs" type="button" aria-label="复制日志">
                             <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>复制</span>
                         </button>
-                        <button class="btn" id="btn-clear-logs" type="button" aria-label="清空日志">
-                            <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg><span>清空</span>
-                        </button>
+                        
                     </div>
                 </div>
 
@@ -431,8 +429,11 @@
                     <div class="log-terminal-bar">
                         <span class="live-dot" aria-hidden="true"></span>
                         <span>Log Stream</span>
-                        <span class="log-count" id="log-count">0 条</span>
+                        
                     </div>
+                    <button class="log-clear" id="btn-clear-logs" type="button" aria-label="清空日志">
+                            <span>清空</span>
+                        </button>
                     <div class="log-list" id="log-list" role="log" aria-live="polite" aria-label="运行日志" tabindex="0"></div>
                 </div>
             </section>
