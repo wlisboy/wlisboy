@@ -41,6 +41,12 @@
 
     <symbol id="i-telegram" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
     <symbol id="i-version" viewBox="0 0 24 24"><path d="M12.4 3.2A2 2 0 0 0 11 2.6H4.4a1.9 1.9 0 0 0-1.9 1.9v6.6a1.9 1.9 0 0 0 .55 1.34l8.05 8.05a2.2 2.2 0 0 0 3.12 0l6.28-6.28a2.2 2.2 0 0 0 0-3.12z"/><circle cx="7.6" cy="7.6" r="1.6"/></symbol>
+
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h14"/><path d="m13 6.5 5.5 5.5L13 17.5"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19.5 12h-14"/><path d="m11 6.5-5.5 5.5L11 17.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.4 6h.01M4.4 12h.01M4.4 18h.01" stroke-width="2.6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-3.6 4L8 16"/><path d="m16 8 3.6 4L16 16"/><path d="m13.4 5-2.8 14"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v9.6"/><path d="m8.5 9.3 3.5 3.5 3.5-3.5"/><path d="M4.5 15.6V18a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2.4"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.3 2.5 2.5 5.1-5.4"/></symbol>
@@ -76,11 +82,11 @@
                 <span class="brand-mark" aria-hidden="true">W</span>
                 <span class="brand-word">WARP<em>.yaml</em></span>
             </a>
-            <a class="topbar-link" href="https://github.com/CMToolbox/Warp.yaml" target="_blank" rel="noopener noreferrer" aria-label="项目源码（GitHub，新窗口打开）" title="项目源码（GitHub）">
-                    <svg class="icon icon-fill" aria-hidden="true"><use href="#i-github"></use></svg>
-                    <span>项目源码</span>
-                    <svg class="icon icon-external" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
-                </a>
+            <button type="button" class="foot-version" id="foot-version" title="版本信息与更新" aria-haspopup="dialog">
+                    <svg class="icon" aria-hidden="true"><use href="#i-version"></use></svg>
+                    <span class="foot-version-text" id="foot-version-text">v1.0.0</span>
+                    <span class="foot-version-dot" id="foot-version-dot" hidden aria-hidden="true"></span>
+                </button>
 
             <div class="topbar-actions">
                 <span class="topbar-sep" aria-hidden="true"></span>
@@ -429,10 +435,7 @@
                 <a class="foot-tg" href="https://t.me/CMLiussss" target="_blank" rel="noopener noreferrer" aria-label="CM 技术交流群" title="CM 技术交流群">
                     <svg class="icon icon-fill" aria-hidden="true"><use href="#i-telegram"></use></svg>
                 </a>
-                <a class="foot-version" id="foot-version" href="https://github.com/CMToolbox/Warp.yaml" target="_blank" rel="noopener noreferrer" title="GitHub 项目地址">
-                    <svg class="icon" aria-hidden="true"><use href="#i-version"></use></svg>
-                    <span class="foot-version-text" id="foot-version-text">v1.0.0</span>
-                </a>
+
             </div>
         </footer>
     </div>
@@ -485,6 +488,93 @@
         <div class="modal-actions">
             <button class="btn" id="modal-cancel" type="button">取消</button>
             <button class="btn btn-primary" id="modal-confirm" type="button">确认</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-backdrop" id="version-modal-backdrop" hidden>
+    <div class="modal vm-modal" id="version-modal" role="dialog" aria-modal="true" aria-labelledby="version-modal-title" tabindex="-1">
+
+        <div class="vm-view" id="version-about-view">
+            <button type="button" class="modal-close" data-vm-close aria-label="关闭弹窗">
+                <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+            </button>
+            <div class="vm-head">
+                <div class="vm-brand-tile" aria-hidden="true"><svg class="icon"><use href="#i-version"></use></svg></div>
+                <div class="vm-head-text">
+                    <h2 class="vm-title" id="version-modal-title">关于 <span class="mono-brand">WARP.yaml</span><a class="vm-foot-link gh-link" href="https://github.com/CMToolbox/Warp.yaml" target="_blank" rel="noopener noreferrer" aria-label="项目源码（GitHub，新窗口打开）" title="项目源码（GitHub）">
+                    <svg class="icon icon-fill" aria-hidden="true"><use href="#i-github"></use></svg>
+                    <span>项目源码</span>
+                    <svg class="icon icon-external" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+                </a></h2>
+                    <p class="vm-sub">版本信息与升级入口</p>
+                </div>
+            </div>
+
+            <div class="vm-compare state-loading" id="version-compare" aria-live="polite" aria-busy="true">
+                <div class="vm-compare-grid">
+                    <div class="vm-ver-line"><span class="vm-ver-k">当前版本</span><span class="vm-skel"></span></div>
+                    <div class="vm-ver-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"></use></svg></div>
+                    <div class="vm-ver-line"><span class="vm-ver-k">最新版本</span><span class="vm-skel"></span></div>
+                </div>
+            </div>
+
+            <div class="vm-upgrade">
+                <p class="vm-label"><span>升级方式</span></p>
+                <div class="vm-deploy-list">
+                    <button type="button" class="vm-deploy-item" id="version-copy-worker-btn">
+                        <span class="vm-deploy-ic" aria-hidden="true"><svg class="icon"><use id="version-copy-worker-use" href="#i-code"></use></svg></span>
+                        <span class="vm-deploy-tx"><b class="vm-act-title">复制 Worker 源码</b><small>粘贴到 Cloudflare Workers</small></span>
+                        <span class="vm-chevron" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="vm-deploy-item" id="version-dl-zip-btn">
+                        <span class="vm-deploy-ic" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg></span>
+                        <span class="vm-deploy-tx"><b class="vm-act-title">下载 Pages.zip 压缩包</b><small>上传到 Cloudflare Pages</small></span>
+                        <span class="vm-chevron" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="vm-foot">
+                <button type="button" class="vm-foot-link" id="version-open-changelog-btn">
+                    <svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg><span>查看更新日志</span>
+                </button>
+                <button type="button" class="btn" data-vm-close>关闭</button>
+            </div>
+        </div>
+
+        <div class="vm-view" id="version-changelog-view" hidden>
+            <button type="button" class="modal-close" data-vm-close aria-label="关闭弹窗">
+                <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+            </button>
+            <div class="vm-head">
+                <div class="vm-brand-tile" aria-hidden="true"><svg class="icon"><use href="#i-list"></use></svg></div>
+                <div class="vm-head-text">
+                    <h2 class="vm-title" id="version-cl-title">更新日志</h2>
+                    <p class="vm-sub">每次发布自动同步 · 由新到旧排列</p>
+                </div>
+            </div>
+
+            <div class="vm-cl-legend">
+                <button type="button" class="vm-legend-btn" id="version-jump-latest" data-jump="latest">
+                    <i aria-hidden="true"></i><span>最新版本</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                </button>
+                <button type="button" class="vm-legend-btn" id="version-jump-current" data-jump="current">
+                    <i aria-hidden="true"></i><span>当前使用</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                </button>
+                <span class="vm-legend-note" id="version-cl-legend-note">点击定位</span>
+            </div>
+
+            <div class="vm-cl-box">
+                <div class="vm-cl-scroll" id="version-cl-scroll" aria-live="polite"></div>
+            </div>
+
+            <div class="vm-foot">
+                <button type="button" class="vm-foot-link" id="version-back-about-btn">
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg><span>返回版本信息</span>
+                </button>
+                <button type="button" class="btn" data-vm-close>关闭</button>
+            </div>
         </div>
     </div>
 </div>
