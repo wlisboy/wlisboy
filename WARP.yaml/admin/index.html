@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <title>订阅控制台 · WARP.yaml</title>
 <script>
-/* 主题在样式解析前确定，避免首屏闪一帧旧主题：缓存优先，首次加载跟随系统并立即写入缓存 */
+
 (function () {
     var KEY = "warp.theme";
     var theme = null;
@@ -127,67 +127,106 @@
                     </div>
                 </div>
             </header>
+            <section class="panel net-panel"><div class="panel-head"><div><h2 class="panel-title">网络分流测试</h2><p class="panel-desc">访问国内与国外站点时实际使用的出口 IP</p></div></div><div class="net-grid"><article class="stat stat-net" id="net-card-cn" data-net-key="cn" tabindex="0" role="group" aria-label="国内测试">
+                    <div class="net-flag" id="net-flag-cn" aria-hidden="true"></div>
+                    <div class="stat-top">
+                        <div class="net-title-wrap">
+                            <span class="net-dot is-loading" id="net-dot-cn" aria-hidden="true"></span>
+                            <span class="net-title">国内测试</span>
+                        </div>
+                        <div class="net-head-right">
+                            <span class="warp-badge" id="net-warp-cn" hidden title="当前出口 IP 属于 Cloudflare WARP，本服务 WARP 链路已生效"><svg class="icon" aria-hidden="true"><use href="#i-zap"></use></svg><span>WARP</span></span>
+                            <button class="net-eye" id="net-eye-cn" type="button" aria-label="显示完整 IP" title="显示完整 IP" hidden><svg class="icon" aria-hidden="true"><use id="net-eye-use-cn" href="#i-eye-off"></use></svg></button>
+                        </div>
+                    </div>
+                    <div class="net-body">
+                        <div class="net-skel" id="net-skel-cn">
+                            <div class="net-skel-line"><span class="skel" style="width:150px;height:20px">loading</span></div>
+                            <div class="net-skel-line is-loc"><span class="skel" style="width:58px;height:12px">--</span></div>
+                            <div class="net-skel-line is-tip"><span class="skel" style="width:150px;height:11px">tip</span></div>
+                        </div>
+                        <div class="net-real" id="net-real-cn" hidden>
+                            <button class="net-ip-btn" id="net-ip-btn-cn" type="button" title="点击复制完整 IP"><span class="net-ip-text"><span class="ip-seg-first" id="net-ip-first-cn"></span><span class="ip-seg-mask" id="net-ip-mask-cn"></span></span><svg class="copy-hint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-copy"></use></svg></button>
+                            <div class="net-loc"><span class="loc-country" id="net-loc-country-cn">--</span><span class="loc-colo" id="net-loc-colo-cn">---</span></div>
+                            <div class="net-tip" id="net-tip-cn"><span id="net-tip-pre-cn">· 您访问 </span><strong class="net-tip-hl" id="net-tip-hl-cn">国内</strong><span id="net-tip-post-cn"> 所使用的 IP</span></div>
+                        </div>
+                    </div>
+                </article><article class="stat stat-net" id="net-card-overseas" data-net-key="overseas" tabindex="0" role="group" aria-label="国外测试">
+                    <div class="net-flag" id="net-flag-overseas" aria-hidden="true"></div>
+                    <div class="stat-top">
+                        <div class="net-title-wrap">
+                            <span class="net-dot is-loading" id="net-dot-overseas" aria-hidden="true"></span>
+                            <span class="net-title">国外测试</span>
+                        </div>
+                        <div class="net-head-right">
+                            <span class="warp-badge" id="net-warp-overseas" hidden title="当前出口 IP 属于 Cloudflare WARP，本服务 WARP 链路已生效"><svg class="icon" aria-hidden="true"><use href="#i-zap"></use></svg><span>WARP</span></span>
+                            <button class="net-eye" id="net-eye-overseas" type="button" aria-label="显示完整 IP" title="显示完整 IP" hidden><svg class="icon" aria-hidden="true"><use id="net-eye-use-overseas" href="#i-eye-off"></use></svg></button>
+                        </div>
+                    </div>
+                    <div class="net-body">
+                        <div class="net-skel" id="net-skel-overseas">
+                            <div class="net-skel-line"><span class="skel" style="width:150px;height:20px">loading</span></div>
+                            <div class="net-skel-line is-loc"><span class="skel" style="width:58px;height:12px">--</span></div>
+                            <div class="net-skel-line is-tip"><span class="skel" style="width:150px;height:11px">tip</span></div>
+                        </div>
+                        <div class="net-real" id="net-real-overseas" hidden>
+                            <button class="net-ip-btn" id="net-ip-btn-overseas" type="button" title="点击复制完整 IP"><span class="net-ip-text"><span class="ip-seg-first" id="net-ip-first-overseas"></span><span class="ip-seg-mask" id="net-ip-mask-overseas"></span></span><svg class="copy-hint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-copy"></use></svg></button>
+                            <div class="net-loc"><span class="loc-country" id="net-loc-country-overseas">--</span><span class="loc-colo" id="net-loc-colo-overseas">---</span></div>
+                            <div class="net-tip" id="net-tip-overseas"><span id="net-tip-pre-overseas">· 您访问 </span><strong class="net-tip-hl" id="net-tip-hl-overseas">国外</strong><span id="net-tip-post-overseas"> 所使用的 IP</span></div>
+                        </div>
+                    </div>
+                </article></div></section>
 
             <section class="stats-grid" aria-label="实例概览">
-                <article class="stat" id="stat-creds-card">
+
+                <article class="stat stat-summary" id="stat-creds-card" aria-label="凭证与节点">
                     <div class="stat-top">
-                        <span class="stat-label">凭证状态</span>
-                        <span class="stat-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"></use></svg></span>
+                        <span class="stat-label">凭证与节点</span>
+                        <span class="ready-pill" id="stat-creds-pill"><span class="dot" aria-hidden="true"></span><span id="stat-creds-pill-text">读取中…</span></span>
                     </div>
-                    <div class="stat-value">
-                        <span id="stat-creds-value">— / 2</span>
-                        <span class="unit" id="stat-creds-unit">读取中</span>
-                    </div>
-                    <div class="stat-sub">
-                        <span class="mini-state is-off" id="stat-wg">WireGuard</span>
-                        <span class="dot-sep" aria-hidden="true"></span>
-                        <span class="mini-state is-off" id="stat-masque">MASQUE</span>
+                    <div class="summary-cols">
+                        <div class="summary-col">
+                            <div class="sc-label">凭证状态</div>
+                            <div class="sc-value"><span id="stat-creds-value">— / 2</span><span class="unit" id="stat-creds-unit">读取中</span></div>
+                            <div class="sc-sub sc-lines">
+                                <div class="sc-line"><span class="cred-mini is-off" id="stat-wg">WireGuard</span></div>
+                                <div class="sc-line"><span class="cred-mini is-off" id="stat-masque">MASQUE</span></div>
+                            </div>
+                        </div>
+                        <div class="summary-col">
+                            <div class="sc-label">节点规模</div>
+                            <div class="sc-value"><span id="stat-node-total">98</span><span class="unit">个节点</span></div>
+                            <div class="sc-sub sc-lines sc-dist">
+                                <div class="sc-line dist-pairs"><span class="dist-pair"><span class="dist-proto">AWG</span><span class="dist-num" id="stat-node-awg">42</span></span></div>
+                                <div class="sc-line dist-pairs"><span class="dist-pair"><span class="dist-proto">H2</span><span class="dist-num" id="stat-node-h2">28</span></span><span class="dist-pair"><span class="dist-proto">H3</span><span class="dist-num" id="stat-node-h3">28</span></span></div>
+                            </div>
+                        </div>
                     </div>
                 </article>
 
-                <article class="stat" id="stat-sub-card">
+                <article class="stat stat-net" id="net-card-outside" data-net-key="outside" tabindex="0" role="group" aria-label="墙外测试">
+                    <div class="net-flag" id="net-flag-outside" aria-hidden="true"></div>
                     <div class="stat-top">
-                        <span class="stat-label">订阅链接</span>
-                        <span class="stat-icon" aria-hidden="true"><svg class="icon"><use href="#i-link"></use></svg></span>
+                        <div class="net-title-wrap">
+                            <span class="net-dot is-loading" id="net-dot-outside" aria-hidden="true"></span>
+                            <span class="net-title">墙外测试</span>
+                        </div>
+                        <div class="net-head-right">
+                            <span class="warp-badge" id="net-warp-outside" hidden title="当前出口 IP 属于 Cloudflare WARP，本服务 WARP 链路已生效"><svg class="icon" aria-hidden="true"><use href="#i-zap"></use></svg><span>WARP</span></span>
+                            <button class="net-eye" id="net-eye-outside" type="button" aria-label="显示完整 IP" title="显示完整 IP" hidden><svg class="icon" aria-hidden="true"><use id="net-eye-use-outside" href="#i-eye-off"></use></svg></button>
+                        </div>
                     </div>
-                    <div class="stat-value is-text">
-                        <span id="stat-sub-value">读取中</span>
-                    </div>
-                    <div class="stat-sub">
-                        <span id="stat-sub-text">正在读取订阅链接</span>
-                        <span class="mono" id="stat-sub-mask">token ····</span>
-                    </div>
-                </article>
-
-                <article class="stat">
-                    <div class="stat-top">
-                        <span class="stat-label">节点规模</span>
-                        <span class="stat-icon" aria-hidden="true"><svg class="icon"><use href="#i-nodes"></use></svg></span>
-                    </div>
-                    <div class="stat-value">
-                        <span id="stat-node-total">98</span>
-                        <span class="unit">个节点</span>
-                    </div>
-                    <div class="stat-sub">
-                        <span id="stat-node-awg">AWG 42</span>
-                        <span class="dot-sep" aria-hidden="true"></span>
-                        <span id="stat-node-h2">H2 28</span>
-                        <span class="dot-sep" aria-hidden="true"></span>
-                        <span id="stat-node-h3">H3 28</span>
-                    </div>
-                </article>
-
-                <article class="stat" id="stat-init-card">
-                    <div class="stat-top">
-                        <span class="stat-label">最近初始化</span>
-                        <span class="stat-icon" aria-hidden="true"><svg class="icon"><use href="#i-clock"></use></svg></span>
-                    </div>
-                    <div class="stat-value" id="stat-init-value-wrap">
-                        <span id="stat-init-value">—</span>
-                        <span class="unit" id="stat-init-unit">读取中</span>
-                    </div>
-                    <div class="stat-sub">
-                        <span id="stat-init-time">正在读取状态</span>
+                    <div class="net-body">
+                        <div class="net-skel" id="net-skel-outside">
+                            <div class="net-skel-line"><span class="skel" style="width:150px;height:20px">loading</span></div>
+                            <div class="net-skel-line is-loc"><span class="skel" style="width:58px;height:12px">--</span></div>
+                            <div class="net-skel-line is-tip"><span class="skel" style="width:150px;height:11px">tip</span></div>
+                        </div>
+                        <div class="net-real" id="net-real-outside" hidden>
+                            <button class="net-ip-btn" id="net-ip-btn-outside" type="button" title="点击复制完整 IP"><span class="net-ip-text"><span class="ip-seg-first" id="net-ip-first-outside"></span><span class="ip-seg-mask" id="net-ip-mask-outside"></span></span><svg class="copy-hint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-copy"></use></svg></button>
+                            <div class="net-loc"><span class="loc-country" id="net-loc-country-outside">--</span><span class="loc-colo" id="net-loc-colo-outside">---</span></div>
+                            <div class="net-tip" id="net-tip-outside"><span id="net-tip-pre-outside">· 您访问 </span><strong class="net-tip-hl" id="net-tip-hl-outside">墙外</strong><span id="net-tip-post-outside"> 所使用的 IP</span></div>
+                        </div>
                     </div>
                 </article>
             </section>
@@ -365,11 +404,14 @@
                         <span class="panel-icon" aria-hidden="true"><svg class="icon"><use href="#i-zap"></use></svg></span>
                         <div>
                             <h2>链式管理</h2>
-                            <p>已内置 VPN Gate 住宅节点链式代理</p>
+                            <p id="chain-subtitle">已内置 VPN Gate 住宅节点链式代理</p>
                         </div>
                     </div>
                     <div class="chain-head-actions">
                         <button class="btn" id="btn-chain-test-all" type="button">全部测试</button>
+                        <button class="btn btn-danger" id="btn-chain-remove-failed" type="button" disabled>
+                            <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg><span id="btn-chain-remove-failed-text">失效移除</span>
+                        </button>
                         <button class="btn btn-primary" id="btn-chain-add" type="button">添加代理</button>
                     </div>
                 </div>

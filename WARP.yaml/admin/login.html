@@ -7,7 +7,7 @@
 <title>管理员登录 · WARP.yaml</title>
 
 <script>
-/* 主题在绘制前确定，避免闪烁：缓存优先，首次加载跟随系统并立即写入缓存 */
+
 (function () {
     "use strict";
 
@@ -1161,9 +1161,11 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 
 .foot-lock {
     display: inline-flex;
+    flex: none;
     align-items: center;
     gap: 5px;
     min-height: 22px;
+    white-space: nowrap;
 }
 
 .foot-lock .icon {
@@ -1173,8 +1175,9 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 
 .foot-links {
     display: flex;
+    flex: none;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 10px 14px;
     min-height: 22px;
 }
@@ -1443,9 +1446,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     }
 
     .auth-panel-foot {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 7px;
+        gap: 7px 12px;
         padding-top: 14px;
         font-size: 11px;
     }
